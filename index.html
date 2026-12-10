@@ -126,8 +126,8 @@ footer{border-block:1px solid var(--line) 0}
 @media(prefers-reduced-motion:reduce){.robot,.track-gap{transition:none}}
 
 header nav{gap:.45rem}
-header nav a,.service-links a{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.45rem .8rem;border:1px solid #527396;border-radius:.45rem;background:#132d4a;color:var(--ink);font-size:.9rem;font-weight:650;text-decoration:none;white-space:nowrap}
-header nav a:hover,.service-links a:hover{background:#234a70;border-color:var(--accent)}
+header nav a,.service-links a,.course-actions a{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.45rem .8rem;border:1px solid #527396;border-radius:.45rem;background:#132d4a;color:var(--ink);font-size:.9rem;font-weight:650;text-decoration:none;white-space:nowrap}
+header nav a:hover,.service-links a:hover,.course-actions a:hover{background:#234a70;border-color:var(--accent)}
 
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1rem,2.8vw,2.3rem)}
 .hero-blueprint{width:100%;max-width:29rem;justify-self:center;color:#9bdfff;filter:drop-shadow(0 0 10px #54bfff36)}
@@ -163,7 +163,7 @@ header nav a,.program-editor button,.sim-header button{min-height:44px}
   .track-axis{inset-inline:1.45rem}
 }
 .service-links{display:grid;gap:.5rem;margin-top:1rem}
-.service-links a{margin:0;white-space:normal;justify-content:flex-start}
+.service-links a,.course-actions a{margin:0;white-space:normal;justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -221,7 +221,7 @@ header nav a,.program-editor button,.sim-header button{min-height:44px}
       <article class="card"><h3>Robótica</h3><p>Combine sensores e programação para orientar o movimento de um robô.</p></article>
       <article class="card"><h3>Automação industrial</h3><p>Programe uma estação para identificar uma peça e encaminhá-la à próxima etapa.</p></article>
     </div>
-    <div class="actions"><a href="https://www.maua.br/graduacao/engenharia-controle-automacao">Grade, bolsas e ingresso</a><a href="#desafio">Experimente o desafio de controle</a></div>
+    <div class="actions course-actions"><a href="https://www.maua.br/graduacao/engenharia-controle-automacao">Grade, bolsas e ingresso</a><a href="#desafio">Experimente o desafio de controle</a></div>
   </section>
   <section id="desafio" class="content programming-lab" aria-labelledby="desafio-titulo">
     <h2 id="desafio-titulo">Programe o robô</h2>
