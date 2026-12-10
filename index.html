@@ -136,6 +136,33 @@ header nav a:hover{background:#234a70;border-color:var(--accent)}
   .hero{grid-template-columns:minmax(0,1fr);gap:.4rem;min-height:0}
   .hero-blueprint{max-width:20rem}
 }
+
+header .brand-block{min-width:0}
+header .brand-block .brand{overflow-wrap:anywhere}
+header .brand-logo{width:clamp(78px,11vw,106px)}
+header nav{max-width:100%}
+header nav a,.program-editor button,.sim-header button{min-height:44px}
+.program-editor #fit-blocks,.program-editor #copy-python{margin:0 .3rem .35rem 0;max-width:100%}
+#workspace{height:clamp(290px,45vh,420px)}
+#python-code{min-width:0;font-size:1rem}
+#program-log{min-width:0}
+.hero h1{overflow-wrap:anywhere}
+@media(max-width:960px){
+  .lab-layout{grid-template-columns:minmax(0,1fr)}
+  .simulator .track{flex:none}
+}
+@media(max-width:760px){
+  header .wrap{gap:.65rem}
+  header nav a{padding-inline:.65rem}
+  .hero h1{font-size:clamp(1.85rem,8vw,2.6rem);letter-spacing:-.04em}
+  .program-editor,.simulator{padding:1rem}
+}
+@media(max-width:360px){
+  .portal-links a{padding-inline:.65rem 1.45rem}
+  .portal-links span{right:.5rem}
+  .telemetry{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .track-axis{inset-inline:1.45rem}
+}
 </style>
 </head>
 <body>
@@ -232,6 +259,7 @@ header nav a:hover{background:#234a70;border-color:var(--accent)}
         <div id="blocks-panel">
           <p>Arraste blocos da caixa de ferramentas e encaixe-os no programa. Clique em um número para alterá-lo.</p>
           <div id="workspace" aria-label="Área de programação em blocos"></div>
+          <button id="fit-blocks" type="button">Enquadrar blocos</button>
           <button id="copy-python" type="button">Levar blocos ao editor Python</button>
         </div>
         <div id="python-panel" hidden>
@@ -382,6 +410,8 @@ header nav a:hover{background:#234a70;border-color:var(--accent)}
       media:'https://cdn.jsdelivr.net/npm/blockly@11.2.2/media/', sounds:false, trashcan:true, zoom:{controls:true,startScale:0.8,minScale:0.45}
     });
     Blockly.serialization.workspaces.load({blocks:{languageVersion:0,blocks:[{...repeat,x:20,y:22}]}},workspace);
+    workspace.zoomToFit();
+    byId('fit-blocks').addEventListener('click', () => workspace.zoomToFit());
     new ResizeObserver(() => {
       if (mode === 'blocks') Blockly.svgResize(workspace);
     }).observe(byId('workspace'));
