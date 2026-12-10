@@ -50,9 +50,11 @@ footer{border-block:1px solid var(--line) 0}
 @media(prefers-reduced-motion:reduce){.robot{transition:none}}
 
 .hero{position:relative;isolation:isolate;display:flex;min-height:clamp(28rem,53vw,39rem);align-items:end;margin-block:1rem 2rem;padding:clamp(1.4rem,5vw,4rem);border-radius:1.25rem;overflow:hidden;background:#112642}
-.hero-photo,.hero::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero-photo{object-fit:cover;object-position:57% center}
-.hero::after{content:"";background:linear-gradient(90deg,#06162bf5 0%,#06162bd9 32%,transparent 84%),linear-gradient(0deg,#06162b 0%,transparent 78%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,#08182f 0%,#08182fe8 38%,transparent 90%),
+  repeating-linear-gradient(0deg,transparent 0 39px,#81caff28 39px 40px),
+  repeating-linear-gradient(90deg,transparent 0 39px,#81caff28 39px 40px),
+  radial-gradient(ellipse at 78% 26%,#225d9c,#112642 68%)}
 .hero-copy{max-width:42rem}
 .hero p:not(.eyebrow){color:#e3efff}
 .hero .eyebrow{max-width:40ch}
@@ -68,7 +70,7 @@ footer{border-block:1px solid var(--line) 0}
 .demo output{margin-top:.4rem}
 @media(max-width:760px){
   .hero{align-items:end;min-height:32rem}
-  .hero::after{background:linear-gradient(0deg,#06162b 0%,#06162bef 42%,#06162b22 100%)}
+  .hero::after{background:linear-gradient(0deg,#08182f 0%,#08182fe8 48%,transparent 100%),repeating-linear-gradient(90deg,transparent 0 39px,#81caff28 39px 40px),radial-gradient(ellipse at 78% 26%,#225d9c,#112642 68%)}
   .lab{grid-template-columns:1fr}
 }
 </style>
@@ -87,7 +89,6 @@ footer{border-block:1px solid var(--line) 0}
 </header>
 <main id="inicio" class="wrap">
   <section class="hero" aria-labelledby="titulo">
-    <img class="hero-photo" src="https://d3ntm6wabt0juc.cloudfront.net/resources/images/banner-controle-automacao-1677511251-20251017111115-dkur9pu6_20251020161838_EjTbknB9.jpg" width="1920" height="600" alt="Estudantes trabalhando em bancadas de laboratório da Mauá" fetchpriority="high">
     <div class="hero-copy">
       <p class="eyebrow">Graduação no Instituto Mauá de Tecnologia</p>
       <h1 id="titulo">Engenharia de Controle e Automação</h1>
