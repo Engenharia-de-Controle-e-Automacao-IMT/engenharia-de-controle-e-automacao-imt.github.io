@@ -129,6 +129,13 @@ footer{border-block:1px solid var(--line) 0}
 header nav{gap:.45rem}
 header nav a{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.45rem .8rem;border:1px solid #527396;border-radius:.45rem;background:#132d4a;color:var(--ink);font-size:.9rem;font-weight:650;text-decoration:none;white-space:nowrap}
 header nav a:hover{background:#234a70;border-color:var(--accent)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1rem,2.8vw,2.3rem)}
+.hero-blueprint{width:100%;max-width:29rem;justify-self:center;color:#9bdfff;filter:drop-shadow(0 0 10px #54bfff36)}
+@media(max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:.4rem;min-height:0}
+  .hero-blueprint{max-width:20rem}
+}
 </style>
 </head>
 <body>
@@ -155,6 +162,47 @@ header nav a:hover{background:#234a70;border-color:var(--accent)}
       <p>Programe robôs, teste sensores e descubra como máquinas corrigem seus movimentos em tempo real.</p>
       
     </div>
+  <svg class="hero-blueprint" viewBox="0 0 440 380" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="blueprint-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M0 0v7" stroke="#85ddff" stroke-opacity=".3"/>
+        </pattern>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <g opacity=".46" stroke-width="1">
+          <path stroke-dasharray="5 6" d="M101 30v316M28 320h380M37 92h373M215 42v106M330 98v158"/>
+          <path d="M61 92H48v228h13m-18-222 5-6 5 6m-10 216 5 6 5-6M58 337v15m100-15v15m-100-6h100m-94-5-6 5 6 5m88-10 6 5-6 5"/>
+          <path d="M106 262a38 38 0 0 1-31-39M179 77a40 40 0 0 1 62-23M350 136a32 32 0 0 1 0 47" stroke-dasharray="3 4"/>
+          <path d="M30 47V31h16m350 0h16v16m0 282v16h-16"/>
+        </g>
+        <g fill="#153457" stroke-width="2">
+          <path d="M53 319h105v-15l-12-9H65l-12 9z"/>
+          <path d="M80 295v-46h49v46z"/>
+          <path d="m93 226 103-151q11-16 25-4l11 10q9 9 1 22L120 250z"/>
+          <path d="m222 76 113 65q13 8 5 21l-6 9q-7 11-21 4l-114-68z"/>
+          <path d="M319 168h22v24h-22z"/>
+          <path d="M310 192h40v14h-40z"/>
+          <path d="m310 204-6 8v17l12 11 7-6-9-9v-11l6-9m30-1 6 8v17l-12 11-7-6 9-9v-11l-6-9"/>
+          <circle cx="104" cy="238" r="24"/>
+          <circle cx="215" cy="92" r="23"/>
+          <circle cx="330" cy="158" r="17"/>
+        </g>
+        <g stroke-width="1.15" opacity=".85">
+          <path d="M54 305h103v13H54zM81 275h47v19H81z" fill="url(#blueprint-hatch)"/>
+          <path d="m120 214 72-105 10 7-74 103zm122-114 70 40-6 9-70-41z"/>
+          <circle cx="104" cy="238" r="13"/><circle cx="215" cy="92" r="12"/><circle cx="330" cy="158" r="8"/>
+          <path d="M99 238h10m-5-5v10m106-151h10m-5-5v10m111 61h8m-4-4v8"/>
+          <path d="M117 251l40 18h66m5-166 29-38h75m14 93 24-21h35"/>
+          <circle cx="223" cy="269" r="2"/><circle cx="332" cy="65" r="2"/><circle cx="405" cy="137" r="2"/>
+        </g>
+      </g>
+      <g fill="currentColor" font-family="ui-monospace,monospace" font-size="10" letter-spacing="1">
+        <text x="259" y="58">ARTICULAÇÃO</text>
+        <text x="161" y="262">ACIONAMENTO</text>
+        <text x="374" y="130">PUNHO</text>
+        <text x="270" y="320" opacity=".66">VISTA LATERAL</text>
+      </g>
+    </svg>
   </section>
   <nav class="portal-links" aria-label="Acessos do portal">
     <a href="#curso"><strong>Conheça o curso</strong><small>Formação e ingresso</small><span aria-hidden="true">↗</span></a>
