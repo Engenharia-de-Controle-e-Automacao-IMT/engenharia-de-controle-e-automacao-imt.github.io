@@ -134,7 +134,8 @@ header nav a:hover{background:#234a70;border-color:var(--accent)}
 .hero-blueprint{width:100%;max-width:29rem;justify-self:center;color:#9bdfff;filter:drop-shadow(0 0 10px #54bfff36)}
 @media(max-width:760px){
   .hero{grid-template-columns:minmax(0,1fr);gap:.4rem;min-height:0}
-  .hero-blueprint{max-width:20rem}
+  .hero-copy{position:relative;z-index:1}
+  .hero-blueprint{position:absolute;inset-inline-end:0;top:50%;width:min(82%,23rem);max-width:none;transform:translateY(-50%);opacity:.24;pointer-events:none;filter:none}
 }
 
 header .brand-block{min-width:0}
