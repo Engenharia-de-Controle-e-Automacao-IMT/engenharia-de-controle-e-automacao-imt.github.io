@@ -48,6 +48,29 @@ p{color:var(--soft);max-width:65ch}
 footer{border-block:1px solid var(--line) 0}
 @media(max-width:760px){.hero,.cards{grid-template-columns:1fr}.wrap{width:calc(100% - 2rem)}}
 @media(prefers-reduced-motion:reduce){.robot{transition:none}}
+
+.hero{position:relative;isolation:isolate;display:flex;min-height:clamp(28rem,53vw,39rem);align-items:end;margin-block:1rem 2rem;padding:clamp(1.4rem,5vw,4rem);border-radius:1.25rem;overflow:hidden;background:#112642}
+.hero-photo,.hero::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero-photo{object-fit:cover;object-position:57% center}
+.hero::after{content:"";background:linear-gradient(90deg,#06162bf5 0%,#06162bd9 32%,transparent 84%),linear-gradient(0deg,#06162b 0%,transparent 78%)}
+.hero-copy{max-width:42rem}
+.hero p:not(.eyebrow){color:#e3efff}
+.hero .eyebrow{max-width:40ch}
+.hero .actions>a:not(.button){color:#f4f8ff}
+.lab{display:grid;grid-template-columns: 1fr 1.25fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.lab .demo{margin:0}
+.track{--destination:70%}
+.target{left:calc(12px + var(--destination)*.82)}
+.demo-controls{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+.demo button{border:1px solid var(--accent);border-radius:.4rem;padding:.3rem .75rem;color:var(--accent);background:transparent;font:inherit;cursor:pointer}
+.demo button:hover{background:#203e61}
+.demo button[hidden]{display:none}
+.demo output{margin-top:.4rem}
+@media(max-width:760px){
+  .hero{align-items:end;min-height:32rem}
+  .hero::after{background:linear-gradient(0deg,#06162b 0%,#06162bef 42%,#06162b22 100%)}
+  .lab{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -64,19 +87,26 @@ footer{border-block:1px solid var(--line) 0}
 </header>
 <main id="inicio" class="wrap">
   <section class="hero" aria-labelledby="titulo">
+    <img class="hero-photo" src="https://d3ntm6wabt0juc.cloudfront.net/resources/images/banner-controle-automacao-1677511251-20251017111115-dkur9pu6_20251020161838_EjTbknB9.jpg" width="1920" height="600" alt="Estudantes trabalhando em bancadas de laboratório da Mauá" fetchpriority="high">
+    <div class="hero-copy">
+      <p class="eyebrow">Graduação no Instituto Mauá de Tecnologia</p>
+      <h1 id="titulo">Engenharia de Controle e Automação</h1>
+      <p>Programe robôs, teste sensores e descubra como máquinas corrigem seus movimentos em tempo real.</p>
+      <div class="actions"><a class="button" href="#curso">Conheça o curso</a><a href="#desafio">Experimente o desafio</a></div>
+    </div>
+  </section>
+  <section id="desafio" class="content lab" aria-labelledby="desafio-titulo">
     <div>
-      <p class="eyebrow">Engenharia de Controle e Automação · Instituto Mauá de Tecnologia</p>
-      <h1 id="titulo">Como um robô sabe onde parar?</h1>
-      <p>Um sensor mede sua posição. O controlador compara essa leitura com o destino e decide se o robô precisa avançar ou recuar. Na Mauá, você aprende a projetar e testar sistemas que fazem esse tipo de ajuste.</p>
-      <div class="actions"><a class="button" href="#curso">Conheça o curso</a><a href="#alunos">Acesse a área do aluno</a></div>
+      <h2 id="desafio-titulo">Como um robô sabe onde parar?</h2>
+      <p>Um controlador compara a posição medida com o destino. Essa diferença é o erro de posição. Use as instruções do painel para reduzir o erro até zero.</p>
     </div>
     <div class="demo">
-      <h2>Experimente o controle de posição</h2>
-      <p>Arraste o controle para mover o robô até a linha laranja. A diferença entre a posição atual e a desejada indica a direção da correção.</p>
+      <h3>Leve o robô ao alvo</h3>
+      <p>Mova o cursor até o robô alcançar a linha laranja.</p>
       <div class="track" aria-hidden="true"><span class="target"></span><span class="robot">→</span></div>
-      <label for="pos">Posição do robô</label>
+      <div class="demo-controls"><label for="pos">Posição do robô</label><button id="novo-alvo" type="button" hidden>Novo alvo</button></div>
       <input id="pos" type="range" min="0" max="100" value="24">
-      <output id="erro" for="pos" aria-live="off">Avance 46 cm para chegar ao alvo.</output>
+      <output id="erro" for="pos" aria-live="polite">Avance 46 cm para chegar ao alvo.</output>
     </div>
   </section>
   <section id="curso" class="content">
@@ -114,11 +144,14 @@ footer{border-block:1px solid var(--line) 0}
   const position = document.querySelector('#pos');
   const robot = document.querySelector('.robot');
   const feedback = document.querySelector('#erro');
-  const target = 70;
+  const track = document.querySelector('.track');
+  const newTarget = document.querySelector('#novo-alvo');
+  const destinations = [70, 35, 88, 50];
+  let destinationIndex = 0;
 
   function updatePosition() {
     const current = position.valueAsNumber;
-    const distance = target - current;
+    const distance = destinations[destinationIndex] - current;
     const direction = distance > 0 ? 'Avance' : 'Recue';
     const message = distance === 0
       ? 'O robô chegou ao alvo.'
@@ -129,6 +162,12 @@ footer{border-block:1px solid var(--line) 0}
     position.setAttribute('aria-valuetext', current + ' cm. ' + message);
   }
 
+  newTarget.hidden = false;
+  newTarget.addEventListener('click', () => {
+    destinationIndex = (destinationIndex + 1) % destinations.length;
+    track.style.setProperty('--destination', destinations[destinationIndex] + '%');
+    updatePosition();
+  });
   position.addEventListener('input', updatePosition);
   updatePosition();
 </script>
