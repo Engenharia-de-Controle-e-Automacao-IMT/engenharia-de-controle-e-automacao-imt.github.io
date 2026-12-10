@@ -73,6 +73,19 @@ footer{border-block:1px solid var(--line) 0}
   .hero::after{background:linear-gradient(0deg,#08182f 0%,#08182fe8 48%,transparent 100%),repeating-linear-gradient(90deg,transparent 0 39px,#81caff28 39px 40px),radial-gradient(ellipse at 78% 26%,#225d9c,#112642 68%)}
   .lab{grid-template-columns:1fr}
 }
+
+.hero{align-items:center;min-height:clamp(16rem,31vw,26rem);margin-block:1.3rem 0;border-radius:1.25rem 1.25rem 0 0}
+.hero h1{font-size:clamp(2.15rem,5.5vw,4.65rem)}
+.portal-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:0 0 1.25rem 1.25rem;overflow:hidden;margin-bottom:2.5rem}
+.portal-links a{position:relative;display:block;background:#122c4c;padding:1rem 2rem 1rem 1rem;text-decoration:none}
+.portal-links a:hover{background:#1b416d}
+.portal-links a:focus-visible{outline-offset:-4px}
+.portal-links strong,.portal-links small{display:block}
+.portal-links small{color:var(--soft)}
+.portal-links span{position:absolute;right:.8rem;top:1rem;color:var(--accent)}
+.services .card{border-top:3px solid var(--accent)}
+.services a{font-weight:650}
+@media(max-width:760px){.portal-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -93,8 +106,24 @@ footer{border-block:1px solid var(--line) 0}
       <p class="eyebrow">Graduação no Instituto Mauá de Tecnologia</p>
       <h1 id="titulo">Engenharia de Controle e Automação</h1>
       <p>Programe robôs, teste sensores e descubra como máquinas corrigem seus movimentos em tempo real.</p>
-      <div class="actions"><a class="button" href="#curso">Conheça o curso</a><a href="#desafio">Experimente o desafio</a></div>
+      
     </div>
+  </section>
+  <nav class="portal-links" aria-label="Acessos do portal">
+    <a href="#curso"><strong>Conheça o curso</strong><small>Formação e ingresso</small><span aria-hidden="true">↗</span></a>
+    <a href="#alunos"><strong>Área do aluno</strong><small>Calendário e portal</small><span aria-hidden="true">↗</span></a>
+    <a href="#extensao"><strong>Extensão</strong><small>Projetos e participação</small><span aria-hidden="true">↗</span></a>
+    <a href="#pesquisa"><strong>Pesquisa</strong><small>Grupos e iniciação científica</small><span aria-hidden="true">↗</span></a>
+  </nav>
+  <section id="curso" class="content">
+    <h2>O que você aprende no curso</h2>
+    <p>A graduação combina mecânica, eletrônica e programação para criar sistemas que medem, decidem e agem. O curso dura cinco anos, no campus de São Caetano do Sul.</p>
+    <div class="cards">
+      <article class="card"><h3>Controle</h3><p>Ajuste a velocidade de um motor mesmo quando a carga muda.</p></article>
+      <article class="card"><h3>Robótica</h3><p>Combine sensores e programação para orientar o movimento de um robô.</p></article>
+      <article class="card"><h3>Automação industrial</h3><p>Programe uma estação para identificar uma peça e encaminhá-la à próxima etapa.</p></article>
+    </div>
+    <div class="actions"><a href="https://www.maua.br/graduacao/engenharia-controle-automacao">Grade, bolsas e ingresso</a><a href="#desafio">Experimente o desafio de controle</a></div>
   </section>
   <section id="desafio" class="content lab" aria-labelledby="desafio-titulo">
     <div>
@@ -110,17 +139,7 @@ footer{border-block:1px solid var(--line) 0}
       <output id="erro" for="pos" aria-live="polite">Avance 46 cm para chegar ao alvo.</output>
     </div>
   </section>
-  <section id="curso" class="content">
-    <h2>O que você aprende no curso</h2>
-    <p>A graduação combina mecânica, eletrônica e programação para criar sistemas que medem, decidem e agem. O curso dura cinco anos, no campus de São Caetano do Sul.</p>
-    <div class="cards">
-      <article class="card"><h3>Controle</h3><p>Ajuste a velocidade de um motor mesmo quando a carga muda.</p></article>
-      <article class="card"><h3>Robótica</h3><p>Combine sensores e programação para orientar o movimento de um robô.</p></article>
-      <article class="card"><h3>Automação industrial</h3><p>Programe uma estação para identificar uma peça e encaminhá-la à próxima etapa.</p></article>
-    </div>
-    <p><a href="https://www.maua.br/graduacao/engenharia-controle-automacao">Consulte grade, bolsas e ingresso na página oficial</a></p>
-  </section>
-  <section class="content cards" aria-label="Recursos e oportunidades">
+  <section class="content cards services" aria-label="Recursos e oportunidades">
     <article id="alunos" class="card">
       <h2>Área do aluno</h2>
       <p>Veja as datas do semestre e consulte horários e informações acadêmicas no portal.</p>
