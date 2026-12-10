@@ -34,10 +34,6 @@ p{color:var(--soft);max-width:65ch}
 .button:hover{text-decoration:underline}
 .demo,.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(1.2rem,3vw,2rem)}
 .demo p{margin:.6rem 0}
-.track{height:120px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:.5rem;margin-block:1.2rem;background:repeating-linear-gradient(90deg,transparent 0 31px,#294763 31px 32px),repeating-linear-gradient(0deg,#0d2038 0 29px,#294763 29px 30px)}
-.track::before{content:"";position:absolute;inset:50% 0 auto;border-top:2px dashed #9ebcdb}
-.robot{position:absolute;left:calc(12px + var(--position,24%)*.82);top:50%;translate:-50% -50%;display:grid;place-items:center;width:2.45rem;height:1.65rem;border-radius:.35rem;background:var(--accent);color:#081629;font-weight:900;transition:left .12s linear}
-.target{position:absolute;left:calc(12px + 70%*.82);top:12%;bottom:12%;border-left:2px solid #ffd091}
 .demo label{display:block;font-weight:700}
 .demo input{width:100%;accent-color:var(--accent)}
 .demo output{display:block;min-height:1.6em;color:var(--accent)}
@@ -61,8 +57,6 @@ footer{border-block:1px solid var(--line) 0}
 .hero .actions>a:not(.button){color:#f4f8ff}
 .lab{display:grid;grid-template-columns: 1fr 1.25fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
 .lab .demo{margin:0}
-.track{--destination:70%}
-.target{left:calc(12px + var(--destination)*.82)}
 .demo-controls{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
 .demo button{border:1px solid var(--accent);border-radius:.4rem;padding:.3rem .75rem;color:var(--accent);background:transparent;font:inherit;cursor:pointer}
 .demo button:hover{background:#203e61}
@@ -97,11 +91,39 @@ footer{border-block:1px solid var(--line) 0}
 #program-log{overflow:auto;max-height:16rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .program-editor details{margin-top:.9rem}
 .program-editor summary{cursor:pointer}
-.track{font-size:1rem}
-.robot{left:clamp(1.2rem,var(--position,24%),calc(100% - 1.2rem));background:none;font-size:2rem;line-height:1}
-.target{left:var(--destination)}
 #run-status{min-height:1.6em}
 @media(max-width:760px){.lab-layout{grid-template-columns:minmax(0,1fr)}}
+
+.simulator{padding:clamp(.95rem,2.5vw,1.5rem)}
+.sim-header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap}
+.track{--destination:70%;--gap-start:24%;--gap-width:46%;position:relative;height:clamp(11rem,19vw,14rem);overflow:hidden;border:1px solid #365571;border-radius:.65rem;background:radial-gradient(ellipse at 50% 45%,#163b60,transparent 88%),#08192b}
+.track-axis{position:absolute;inset:1.4rem 1.7rem 2.6rem;background:repeating-linear-gradient(90deg,#6584a23b 0 1px,transparent 1px 10%);border-inline-end:1px solid #6584a23b}
+.track-axis::before{content:"";position:absolute;inset:16% -1rem 16%;border-block:1px solid #7496b56b;background:linear-gradient(180deg,#7099c612,#1b41643b)}
+.track-gap{position:absolute;left:var(--gap-start);width:var(--gap-width);top:50%;border-top:2px dashed #ffbe73;opacity:.8;transition:left .12s linear,width .12s linear}
+.target{position:absolute;left:var(--destination);top:6%;bottom:6%;width:2px;background:#ffbe73;translate:-50% 0;box-shadow:0 0 12px #ffbe7360}
+.target::before,.target::after{content:"";position:absolute;left:50%;width:9px;height:9px;translate:-50% 0;rotate:45deg;background:#ffbe73;border:1px solid #08192b}
+.target::before{top:0}
+.target::after{bottom:0}
+.on-target .target,.on-target .target::before,.on-target .target::after{background:#73edca}
+.robot{position:absolute;left:var(--position,24%);top:50%;width:42px;height:36px;translate:-50% -50%;transition:left .12s linear;isolation:isolate}
+.robot::before,.robot::after{content:"";position:absolute;left:7px;width:24px;height:7px;border:1px solid #7595b2;border-radius:4px;background:repeating-linear-gradient(90deg,#081523 0 3px,#476582 3px 5px);z-index:-1}
+.robot::before{top:0}
+.robot::after{bottom:0}
+.robot-shell{position:absolute;inset:4px 0 4px 2px;border:1px solid #b8efff;border-radius:6px 12px 12px 6px;background:linear-gradient(155deg,#b4eaff,#6dc1e3 55%,#2f709b);box-shadow:0 3px 10px #0009}
+.robot-shell i{position:absolute;inset:4px 5px 4px auto;width:13px;border-radius:3px 7px 7px 3px;background:radial-gradient(circle at 66% 28%,#e7feff 0 1.4px,transparent 2px),radial-gradient(circle at 66% 72%,#e7feff 0 1.4px,transparent 2px),#123654}
+.track-ruler{position:absolute;inset:auto 0 0;border-top:1px solid #93aac3}
+.track-ruler span{position:absolute;left:var(--tick);translate:-50% 0;color:#d6e4f2;font: .72rem/1 ui-monospace,monospace;padding-top:.68rem}
+.track-ruler span::before{content:"";position:absolute;top:0;left:50%;height:6px;border-inline-start:1px solid #93aac3}
+.track-legend{display:flex;gap:.85rem;color:var(--soft);font-size:.8rem;margin-top:.55rem}
+.track-legend span:last-child{margin-inline-start:auto}
+.track-legend span:not(:last-child)::before{content:"";display:inline-block;width:.58rem;height:.58rem;border-radius:2px;margin-inline-end:.35rem;background:#79daff}
+.track-legend span:nth-child(2)::before{background:#ffbe73}
+.telemetry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:1.1rem 0 .65rem;border:1px solid var(--line);border-radius:.55rem;overflow:hidden;background:var(--line)}
+.telemetry div{padding:.65rem .35rem;text-align:center;background:#0b1e36}
+.telemetry dt{color:var(--soft);font-size:.73rem}
+.telemetry dd{margin:0;color:var(--ink);font-size:clamp(.75rem,1.35vw,1rem);font-variant-numeric:tabular-nums;font-weight:700}
+.simulator #run-status{margin-bottom:0}
+@media(prefers-reduced-motion:reduce){.robot,.track-gap{transition:none}}
 </style>
 </head>
 <body>
@@ -172,12 +194,27 @@ footer{border-block:1px solid var(--line) 0}
           <button id="stop-code" type="button" disabled>Parar</button>
         </div>
       </div>
-      <div class="demo">
-        <h3>Pista do robô</h3>
-        <div class="track" aria-hidden="true"><span class="target"></span><span class="robot">🤖</span></div>
-        <p id="robot-readout"></p>
-        <button id="novo-alvo" type="button">Novo alvo</button>
-        <p id="run-status" role="status"></p>
+      <div class="demo simulator">
+        <div class="sim-header">
+          <h3>Pista do robô</h3>
+          <button id="novo-alvo" type="button">Novo alvo</button>
+        </div>
+        <div class="track" aria-hidden="true">
+          <div class="track-axis">
+            <span class="target"></span>
+            <span class="track-gap"></span>
+            <span class="robot"><span class="robot-shell"><i></i></span></span>
+            <div class="track-ruler"><span style="--tick:0%">0</span><span style="--tick:25%">25</span><span style="--tick:50%">50</span><span style="--tick:75%">75</span><span style="--tick:100%">100</span></div>
+          </div>
+        </div>
+        <div class="track-legend" aria-hidden="true"><span>Robô</span><span>Alvo</span><span>cm</span></div>
+        <dl id="robot-readout" class="telemetry">
+          <div><dt>Posição</dt><dd id="robot-position">24 cm</dd></div>
+          <div><dt>Alvo</dt><dd id="robot-target">70 cm</dd></div>
+          <div><dt>Erro</dt><dd id="robot-error">46 cm</dd></div>
+          <div><dt>Passos</dt><dd id="robot-steps">0</dd></div>
+        </dl>
+        <p id="run-status" role="status">Pronto para executar.</p>
         <pre id="program-log" aria-label="Saída do programa" hidden></pre>
       </div>
     </div>
@@ -239,8 +276,13 @@ footer{border-block:1px solid var(--line) 0}
     const format = number => number.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
     track.style.setProperty('--destination', target + '%');
     robot.style.setProperty('--position', position + '%');
-    byId('robot-readout').textContent =
-      `Passo ${step} · Posição ${format(position)} cm · Alvo ${target} cm · Erro ${format(target - position)} cm`;
+    track.style.setProperty('--gap-start', Math.min(position, target) + '%');
+    track.style.setProperty('--gap-width', Math.abs(target - position) + '%');
+    track.classList.toggle('on-target', step > 0 && Math.abs(target - position) <= 1);
+    byId('robot-position').textContent = format(position) + ' cm';
+    byId('robot-target').textContent = format(target) + ' cm';
+    byId('robot-error').textContent = format(target - position) + ' cm';
+    byId('robot-steps').textContent = step;
   }
 
   function selectMode(next) {
