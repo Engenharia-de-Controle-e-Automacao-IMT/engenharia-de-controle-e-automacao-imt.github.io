@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Conheça Engenharia de Controle e Automação na Mauá e encontre recursos acadêmicos, extensão e pesquisa.">
+<title>Engenharia de Controle e Automação | Mauá</title>
+<style>
+:root{color-scheme:dark;--bg:#101915;--panel:#192720;--line:#3a5043;--ink:#f5f6ec;--soft:#c0cec2;--accent:#daf781}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.6}
+a{color:var(--accent);text-underline-offset:.24em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.wrap{width:min(1120px,calc(100% - 3rem));margin-inline:auto}
+header,footer{border-block-end:1px solid var(--line)}
+header .wrap,footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-block:1.1rem}
+.brand{font-weight:800;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:.4rem 1.3rem;flex-wrap:wrap}
+nav a{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(1.5rem,5vw,4rem);padding-block:clamp(3rem,8vw,7rem)}
+.eyebrow{font-size:.85rem;color:var(--accent);font-weight:700}
+h1,h2,h3{line-height:1.12;margin:0}
+h1{font-size:clamp(2.6rem,6vw,5.3rem);letter-spacing:-.065em}
+h2{font-size:clamp(1.65rem,3vw,2.55rem);letter-spacing:-.035em}
+h3{font-size:1.25rem}
+p{color:var(--soft);max-width:65ch}
+.actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.65rem}
+.button{background:var(--accent);color:#17200d;border-radius:.4rem;padding:.65rem 1rem;font-weight:750;text-decoration:none}
+.button:hover{text-decoration:underline}
+.demo,.card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:clamp(1.2rem,3vw,2rem)}
+.demo p{margin:.6rem 0}
+.track{height:120px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:.5rem;margin-block:1.2rem;background:repeating-linear-gradient(90deg,transparent 0 31px,#314337 31px 32px),repeating-linear-gradient(0deg,#15231a 0 29px,#314337 29px 30px)}
+.track::before{content:"";position:absolute;inset:50% 0 auto;border-top:2px dashed #a0b49e}
+.robot{position:absolute;left:calc(12px + var(--position,24%)*.82);top:50%;translate:-50% -50%;display:grid;place-items:center;width:2.45rem;height:1.65rem;border-radius:.35rem;background:var(--accent);color:#17200d;font-weight:900;transition:left .12s linear}
+.target{position:absolute;left:calc(12px + 70%*.82);top:12%;bottom:12%;border-left:2px solid #ffbd86}
+.demo label{display:block;font-weight:700}
+.demo input{width:100%;accent-color:var(--accent)}
+.demo output{display:block;min-height:1.6em;color:var(--accent)}
+.content{border-top:1px solid var(--line);padding-block:2.5rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.3rem}
+.card p{margin:.65rem 0}
+.card a{display:inline-block;margin-block:.25rem}
+footer{border-block:1px solid var(--line) 0}
+@media(max-width:760px){.hero,.cards{grid-template-columns:1fr}.wrap{width:calc(100% - 2rem)}}
+@media(prefers-reduced-motion:reduce){.robot{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio">Controle e Automação · Mauá</a>
+    <nav aria-label="Menu principal">
+      <a href="#curso">O curso</a><a href="#alunos">Área do aluno</a><a href="#extensao">Extensão</a><a href="#pesquisa">Pesquisa</a>
+    </nav>
+  </div>
+</header>
+<main id="inicio" class="wrap">
+  <section class="hero" aria-labelledby="titulo">
+    <div>
+      <p class="eyebrow">Engenharia de Controle e Automação · Instituto Mauá de Tecnologia</p>
+      <h1 id="titulo">Como um robô sabe onde parar?</h1>
+      <p>Um sensor mede sua posição. O controlador compara essa leitura com o destino e decide se o robô precisa avançar ou recuar. Na Mauá, você aprende a projetar e testar sistemas que fazem esse tipo de ajuste.</p>
+      <div class="actions"><a class="button" href="#curso">Conheça o curso</a><a href="#alunos">Acesse a área do aluno</a></div>
+    </div>
+    <div class="demo">
+      <h2>Experimente o controle de posição</h2>
+      <p>Arraste o controle para mover o robô até a linha laranja. A diferença entre a posição atual e a desejada indica a direção da correção.</p>
+      <div class="track" aria-hidden="true"><span class="target"></span><span class="robot">→</span></div>
+      <label for="pos">Posição do robô</label>
+      <input id="pos" type="range" min="0" max="100" value="24">
+      <output id="erro" for="pos" aria-live="off">Avance 46 cm para chegar ao alvo.</output>
+    </div>
+  </section>
+  <section id="curso" class="content">
+    <h2>O que você aprende no curso</h2>
+    <p>A graduação combina mecânica, eletrônica e programação para criar sistemas que medem, decidem e agem. O curso dura cinco anos, no campus de São Caetano do Sul.</p>
+    <div class="cards">
+      <article class="card"><h3>Controle</h3><p>Ajuste a velocidade de um motor mesmo quando a carga muda.</p></article>
+      <article class="card"><h3>Robótica</h3><p>Combine sensores e programação para orientar o movimento de um robô.</p></article>
+      <article class="card"><h3>Automação industrial</h3><p>Programe uma estação para identificar uma peça e encaminhá-la à próxima etapa.</p></article>
+    </div>
+    <p><a href="https://www.maua.br/graduacao/engenharia-controle-automacao">Consulte grade, bolsas e ingresso na página oficial</a></p>
+  </section>
+  <section class="content cards" aria-label="Recursos e oportunidades">
+    <article id="alunos" class="card">
+      <h2>Área do aluno</h2>
+      <p>Veja as datas do semestre e consulte horários e informações acadêmicas no portal.</p>
+      <a href="https://www.maua.br/graduacao/calendario">Calendário acadêmico</a><br>
+      <a href="https://portal.maua.br/FrameHTML/Web/App/Edu/PortalEducacional/login/">Portal educacional</a>
+    </article>
+    <article id="extensao" class="card">
+      <h2>Extensão</h2>
+      <p>Conheça as ações de extensão da Mauá e consulte os canais oficiais para saber como participar.</p>
+      <a href="https://www.maua.br/graduacao/extensao">Consultar projetos e orientações de participação</a>
+    </article>
+    <article id="pesquisa" class="card">
+      <h2>Pesquisa</h2>
+      <p>Explore os grupos e suas linhas de trabalho e consulte as oportunidades de iniciação científica.</p>
+      <a href="https://www.maua.br/pesquisa/grupos-de-pesquisa">Grupos de pesquisa</a><br>
+      <a href="https://www.maua.br/pesquisa/iniciacao-cientifica">Iniciação científica</a>
+    </article>
+  </section>
+</main>
+<footer><div class="wrap"><span>Engenharia de Controle e Automação · IMT</span><a href="https://www.maua.br/graduacao/engenharia-controle-automacao">Informações oficiais do curso</a></div></footer>
+<script>
+  const position = document.querySelector('#pos');
+  const robot = document.querySelector('.robot');
+  const feedback = document.querySelector('#erro');
+  const target = 70;
+
+  function updatePosition() {
+    const current = position.valueAsNumber;
+    const distance = target - current;
+    const direction = distance > 0 ? 'Avance' : 'Recue';
+    const message = distance === 0
+      ? 'O robô chegou ao alvo.'
+      : direction + ' ' + Math.abs(distance) + ' cm para chegar ao alvo.';
+    robot.style.setProperty('--position', current + '%');
+    robot.textContent = distance === 0 ? '✓' : distance > 0 ? '→' : '←';
+    feedback.value = message;
+    position.setAttribute('aria-valuetext', current + ' cm. ' + message);
+  }
+
+  position.addEventListener('input', updatePosition);
+  updatePosition();
+</script>
+</body>
+</html>
