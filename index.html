@@ -125,6 +125,12 @@ footer{border-block:1px solid var(--line) 0}
 .telemetry dd{margin:0;color:var(--ink);font-size:clamp(.75rem,1.35vw,1rem);font-variant-numeric:tabular-nums;font-weight:700}
 .simulator #run-status{margin-bottom:0}
 @media(prefers-reduced-motion:reduce){.robot,.track-gap{transition:none}}
+
+header nav{gap:.45rem}
+header nav a{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.45rem .8rem;border:1px solid #527396;border-radius:.45rem;background:#132d4a;color:var(--ink);font-size:.9rem;font-weight:650;text-decoration:none;white-space:nowrap}
+header nav a:hover{background:#234a70;border-color:var(--accent)}
+header nav .nav-canvas{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+header nav .nav-canvas:hover{background:#a4e7ff;color:var(--bg)}
 </style>
 </head>
 <body>
@@ -135,7 +141,11 @@ footer{border-block:1px solid var(--line) 0}
       <a class="brand" href="#inicio">Engenharia de Controle e Automação</a>
     </div>
     <nav aria-label="Menu principal">
-      <a href="#curso">O curso</a><a href="#alunos">Área do aluno</a><a href="#extensao">Extensão</a><a href="#pesquisa">Pesquisa</a>
+      <a href="#curso">O curso</a>
+      <a href="#alunos">Área do aluno</a>
+      <a href="#extensao">Extensão</a>
+      <a href="#pesquisa">Pesquisa</a>
+      <a class="nav-canvas" href="https://imt.instructure.com/">Canvas <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
