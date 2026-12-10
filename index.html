@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Conheça Engenharia de Controle e Automação na Mauá e encontre recursos acadêmicos, extensão e pesquisa.">
-<title>Engenharia de Controle e Automação | Mauá</title>
+<title>Engenharia de Controle e Automação | Instituto Mauá de Tecnologia</title>
 <style>
 :root{color-scheme:dark;--bg:#081629;--panel:#112642;--line:#355675;--ink:#f4f8ff;--soft:#c7d7eb;--accent:#79daff}
 *{box-sizing:border-box}
@@ -14,6 +14,10 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:5px}
 .wrap{width:min(1120px,calc(100% - 3rem));margin-inline:auto}
 header,footer{border-block-end:1px solid var(--line)}
+header .wrap{align-items:center}
+.brand-block{display:flex;align-items:center;gap:.85rem}
+.brand-logo{display:block;width:106px;height:auto}
+.brand-block .brand{border-inline-start:1px solid var(--line);padding-inline-start:.85rem;line-height:1.25}
 header .wrap,footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-block:1.1rem}
 .brand{font-weight:800;color:var(--ink);text-decoration:none}
 nav{display:flex;gap:.4rem 1.3rem;flex-wrap:wrap}
@@ -49,7 +53,10 @@ footer{border-block:1px solid var(--line) 0}
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#inicio">Controle e Automação · Mauá</a>
+    <div class="brand-block">
+      <a href="https://www.maua.br/"><img class="brand-logo" src="https://www.maua.br/build/assets/logo-branco-l3tkrYYi.svg" width="132" height="61" alt="Instituto Mauá de Tecnologia"></a>
+      <a class="brand" href="#inicio">Engenharia de Controle e Automação</a>
+    </div>
     <nav aria-label="Menu principal">
       <a href="#curso">O curso</a><a href="#alunos">Área do aluno</a><a href="#extensao">Extensão</a><a href="#pesquisa">Pesquisa</a>
     </nav>
@@ -102,7 +109,7 @@ footer{border-block:1px solid var(--line) 0}
     </article>
   </section>
 </main>
-<footer><div class="wrap"><span>Engenharia de Controle e Automação · IMT</span><a href="https://www.maua.br/graduacao/engenharia-controle-automacao">Informações oficiais do curso</a></div></footer>
+<footer><div class="wrap"><span>Engenharia de Controle e Automação · Instituto Mauá de Tecnologia</span><a href="https://www.maua.br/graduacao/engenharia-controle-automacao">Informações oficiais do curso</a></div></footer>
 <script>
   const position = document.querySelector('#pos');
   const robot = document.querySelector('.robot');
