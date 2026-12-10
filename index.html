@@ -80,7 +80,7 @@ footer{border-block:1px solid var(--line) 0}
 .services .card{border-top:3px solid var(--accent)}
 .services a{font-weight:650}
 @media(max-width:760px){.portal-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lab-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem;align-items:start;margin-top:1.4rem}
+.lab-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:stretch;margin-top:1.4rem}
 .program-editor{min-width:0}
 .mode-picker{display:flex;gap:.5rem;margin-bottom:1rem}
 .mode-picker button[aria-pressed=true],.program-editor .button{background:var(--accent);color:var(--bg);font-weight:750}
@@ -94,7 +94,8 @@ footer{border-block:1px solid var(--line) 0}
 #run-status{min-height:1.6em}
 @media(max-width:760px){.lab-layout{grid-template-columns:minmax(0,1fr)}}
 
-.simulator{padding:clamp(.95rem,2.5vw,1.5rem)}
+.simulator{display:flex;flex-direction:column;padding:clamp(1.2rem,3vw,2rem)}
+@media(min-width:761px){.simulator .track{flex:1;min-height:11rem}}
 .sim-header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap}
 .track{--destination:70%;--gap-start:24%;--gap-width:46%;position:relative;height:clamp(11rem,19vw,14rem);overflow:hidden;border:1px solid #365571;border-radius:.65rem;background:radial-gradient(ellipse at 50% 45%,#163b60,transparent 88%),#08192b}
 .track-axis{position:absolute;inset:1.4rem 1.7rem 2.6rem;background:repeating-linear-gradient(90deg,#6584a23b 0 1px,transparent 1px 10%);border-inline-end:1px solid #6584a23b}
