@@ -86,6 +86,22 @@ footer{border-block:1px solid var(--line) 0}
 .services .card{border-top:3px solid var(--accent)}
 .services a{font-weight:650}
 @media(max-width:760px){.portal-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lab-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem;align-items:start;margin-top:1.4rem}
+.program-editor{min-width:0}
+.mode-picker{display:flex;gap:.5rem;margin-bottom:1rem}
+.mode-picker button[aria-pressed=true],.program-editor .button{background:var(--accent);color:var(--bg);font-weight:750}
+.demo button:disabled{opacity:.5;cursor:default}
+#workspace{height:335px;margin:.8rem 0;width:100%;border-radius:.4rem;overflow:hidden;color-scheme:light}
+#python-code,#program-log{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:.65rem;font: .9rem/1.5 ui-monospace,monospace;tab-size:4}
+#python-code{resize:vertical}
+#program-log{overflow:auto;max-height:16rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.program-editor details{margin-top:.9rem}
+.program-editor summary{cursor:pointer}
+.track{font-size:1rem}
+.robot{left:clamp(1.2rem,var(--position,24%),calc(100% - 1.2rem));background:none;font-size:2rem;line-height:1}
+.target{left:var(--destination)}
+#run-status{min-height:1.6em}
+@media(max-width:760px){.lab-layout{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -125,19 +141,47 @@ footer{border-block:1px solid var(--line) 0}
     </div>
     <div class="actions"><a href="https://www.maua.br/graduacao/engenharia-controle-automacao">Grade, bolsas e ingresso</a><a href="#desafio">Experimente o desafio de controle</a></div>
   </section>
-  <section id="desafio" class="content lab" aria-labelledby="desafio-titulo">
-    <div>
-      <h2 id="desafio-titulo">Como um robô sabe onde parar?</h2>
-      <p>Um controlador compara a posição medida com o destino. Essa diferença é o erro de posição. Use as instruções do painel para reduzir o erro até zero.</p>
+  <section id="desafio" class="content programming-lab" aria-labelledby="desafio-titulo">
+    <h2 id="desafio-titulo">Programe o robô</h2>
+    <p>Leve o robô até a linha laranja com um programa. O sensor informa a posição em centímetros, e o alvo é atingido quando o erro é de até 1 cm.</p>
+    <div class="lab-layout">
+      <div class="demo program-editor">
+        <div class="mode-picker" aria-label="Modo de programação">
+          <button id="mode-blocks" type="button" aria-pressed="true">Blocos</button>
+          <button id="mode-python" type="button" aria-pressed="false">Python</button>
+        </div>
+        <div id="blocks-panel">
+          <p>Arraste blocos da caixa de ferramentas e encaixe-os no programa. Clique em um número para alterá-lo.</p>
+          <div id="workspace" aria-label="Área de programação em blocos"></div>
+          <button id="copy-python" type="button">Levar blocos ao editor Python</button>
+        </div>
+        <div id="python-panel" hidden>
+          <label for="python-code">Código Python</label>
+          <textarea id="python-code" rows="10" spellcheck="false" autocapitalize="off"></textarea>
+        </div>
+        <details>
+          <summary>Comandos do robô</summary>
+          <ul>
+            <li><code>posicao_robo()</code> lê a posição atual.</li>
+            <li><code>posicao_alvo()</code> lê a posição da linha laranja.</li>
+            <li><code>mover(cm)</code> avança com um valor positivo ou recua com um valor negativo.</li>
+          </ul>
+        </details>
+        <div class="actions">
+          <button class="button" id="run-code" type="button">Executar</button>
+          <button id="stop-code" type="button" disabled>Parar</button>
+        </div>
+      </div>
+      <div class="demo">
+        <h3>Pista do robô</h3>
+        <div class="track" aria-hidden="true"><span class="target"></span><span class="robot">🤖</span></div>
+        <p id="robot-readout"></p>
+        <button id="novo-alvo" type="button">Novo alvo</button>
+        <p id="run-status" role="status"></p>
+        <pre id="program-log" aria-label="Saída do programa" hidden></pre>
+      </div>
     </div>
-    <div class="demo">
-      <h3>Leve o robô ao alvo</h3>
-      <p>Mova o cursor até o robô alcançar a linha laranja.</p>
-      <div class="track" aria-hidden="true"><span class="target"></span><span class="robot">→</span></div>
-      <div class="demo-controls"><label for="pos">Posição do robô</label><button id="novo-alvo" type="button" hidden>Novo alvo</button></div>
-      <input id="pos" type="range" min="0" max="100" value="24">
-      <output id="erro" for="pos" aria-live="polite">Avance 46 cm para chegar ao alvo.</output>
-    </div>
+    <noscript><p>Ative o JavaScript para executar o simulador.</p></noscript>
   </section>
   <section class="content cards services" aria-label="Recursos e oportunidades">
     <article id="alunos" class="card">
@@ -160,36 +204,251 @@ footer{border-block:1px solid var(--line) 0}
   </section>
 </main>
 <footer><div class="wrap"><span>Engenharia de Controle e Automação · Instituto Mauá de Tecnologia</span><a href="https://www.maua.br/graduacao/engenharia-controle-automacao">Informações oficiais do curso</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/blockly@11.2.2/blockly.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/blockly@11.2.2/msg/pt-br.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/blockly@11.2.2/python_compressed.js"></script>
 <script>
-  const position = document.querySelector('#pos');
-  const robot = document.querySelector('.robot');
-  const feedback = document.querySelector('#erro');
+  const demoStart = 24;
+  const targets = [70, 35, 88, 50];
+  const example = `for passo in range(12):
+    erro = posicao_alvo() - posicao_robo()
+    if abs(erro) <= 1:
+        break
+    mover(0.5 * erro)
+`;
+  const byId = id => document.getElementById(id);
+  const editor = byId('python-code');
+  const runButton = byId('run-code');
+  const stopButton = byId('stop-code');
+  const newTarget = byId('novo-alvo');
+  const status = byId('run-status');
+  const log = byId('program-log');
   const track = document.querySelector('.track');
-  const newTarget = document.querySelector('#novo-alvo');
-  const destinations = [70, 35, 88, 50];
-  let destinationIndex = 0;
+  const robot = document.querySelector('.robot');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let targetIndex = 0;
+  let workspace;
+  let mode = 'blocks';
+  let worker;
+  let timeout;
+  let animation;
+  let activeRun;
 
-  function updatePosition() {
-    const current = position.valueAsNumber;
-    const distance = destinations[destinationIndex] - current;
-    const direction = distance > 0 ? 'Avance' : 'Recue';
-    const message = distance === 0
-      ? 'O robô chegou ao alvo.'
-      : direction + ' ' + Math.abs(distance) + ' cm para chegar ao alvo.';
-    robot.style.setProperty('--position', current + '%');
-    robot.textContent = distance === 0 ? '✓' : distance > 0 ? '→' : '←';
-    feedback.value = message;
-    position.setAttribute('aria-valuetext', current + ' cm. ' + message);
+  function showPosition(position, step = 0) {
+    const target = targets[targetIndex];
+    const format = number => number.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+    track.style.setProperty('--destination', target + '%');
+    robot.style.setProperty('--position', position + '%');
+    byId('robot-readout').textContent =
+      `Passo ${step} · Posição ${format(position)} cm · Alvo ${target} cm · Erro ${format(target - position)} cm`;
   }
 
-  newTarget.hidden = false;
+  function selectMode(next) {
+    mode = next;
+    for (const name of ['blocks', 'python']) {
+      byId(name + '-panel').hidden = name !== mode;
+      byId('mode-' + name).setAttribute('aria-pressed', String(name === mode));
+    }
+    if (mode === 'blocks' && workspace) Blockly.svgResize(workspace);
+  }
+
+  function setupBlocks() {
+    const { pythonGenerator, Order } = python;
+    Blockly.defineBlocksWithJsonArray([
+      {type:'mover_robo',message0:'mover %1 cm',args0:[{type:'input_value',name:'DIST',check:'Number'}],previousStatement:null,nextStatement:null,colour:205},
+      {type:'ler_alvo',message0:'posição do alvo',output:'Number',colour:155},
+      {type:'ler_robo',message0:'posição do robô',output:'Number',colour:155}
+    ]);
+    pythonGenerator.forBlock.mover_robo = (block, generator) =>
+      'mover(' + (generator.valueToCode(block, 'DIST', Order.NONE) || '0') + ')\n';
+    pythonGenerator.forBlock.ler_alvo = () => ['posicao_alvo()', Order.FUNCTION_CALL];
+    pythonGenerator.forBlock.ler_robo = () => ['posicao_robo()', Order.FUNCTION_CALL];
+    const block = (type, fields, inputs) => ({type, fields, inputs});
+    const number = value => block('math_number', {NUM:value});
+    const value = child => ({block:child});
+    const error = block('math_arithmetic', {OP:'MINUS'}, {
+      A:value(block('ler_alvo')), B:value(block('ler_robo'))
+    });
+    const correction = block('math_arithmetic', {OP:'MULTIPLY'}, {
+      A:value(number(0.5)), B:value(error)
+    });
+    const move = block('mover_robo', undefined, {DIST:value(correction)});
+    const repeat = block('controls_repeat_ext', undefined, {
+      TIMES:value(number(12)), DO:value(move)
+    });
+    const entries = ['controls_repeat_ext','controls_if','logic_compare','math_number',
+      'math_arithmetic','mover_robo','ler_alvo','ler_robo'];
+    workspace = Blockly.inject('workspace', {
+      toolbox:{kind:'flyoutToolbox', contents:entries.map(type => ({kind:'block',type}))},
+      media:'https://cdn.jsdelivr.net/npm/blockly@11.2.2/media/', sounds:false, trashcan:true, zoom:{controls:true,startScale:0.8,minScale:0.45}
+    });
+    Blockly.serialization.workspaces.load({blocks:{languageVersion:0,blocks:[{...repeat,x:20,y:22}]}},workspace);
+    new ResizeObserver(() => {
+      if (mode === 'blocks') Blockly.svgResize(workspace);
+    }).observe(byId('workspace'));
+    byId('copy-python').addEventListener('click', () => {
+      if (editor.value !== lastGenerated &&
+          !confirm('Substituir o código atual pelo programa em blocos?')) return;
+      lastGenerated = pythonGenerator.workspaceToCode(workspace);
+      editor.value = lastGenerated;
+      selectMode('python');
+      editor.focus();
+    });
+  }
+
+  function runtimeWorker() {
+    const base = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+    let engine;
+    onmessage = async ({data}) => {
+      try {
+        if (!engine) {
+          importScripts(base + 'pyodide.js');
+          engine = await loadPyodide({indexURL:base});
+        }
+        postMessage({ready:true});
+        engine.globals.set('robot_input', JSON.stringify(data));
+        const result = engine.runPython(`
+import json, math, contextlib
+from io import StringIO
+
+def executar(dados):
+    atual = dados["start"]
+    alvo = dados["target"]
+    trilha = []
+
+    def mover(cm):
+        nonlocal atual
+        cm = float(cm)
+        if not math.isfinite(cm):
+            raise ValueError("Informe uma distância finita.")
+        if len(trilha) >= 120:
+            raise RuntimeError("Limite de 120 movimentos por execução.")
+        atual = min(100, max(0, atual + cm))
+        trilha.append(atual)
+
+    class Saida(StringIO):
+        def write(self, mensagem):
+            return super().write(mensagem[:max(0, 2400 - self.tell())])
+
+    saida = Saida()
+    ambiente = {
+        "posicao_robo": lambda: atual,
+        "posicao_alvo": lambda: alvo,
+        "mover": mover,
+    }
+    erro = ""
+    try:
+        with contextlib.redirect_stdout(saida):
+            exec(compile(dados["code"], "<programa>", "exec"), ambiente)
+    except Exception as exc:
+        erro = type(exc).__name__ + ": " + str(exc)[:1000]
+    return json.dumps({"positions": trilha, "output": saida.getvalue(), "error": erro})
+
+executar(json.loads(robot_input))
+`);
+        postMessage(JSON.parse(result));
+      } catch {
+        postMessage({error:'Não foi possível iniciar ou executar o Python. Tente novamente.'});
+      }
+    };
+  }
+
+  function finish(message, discardWorker = false) {
+    clearTimeout(timeout);
+    clearTimeout(animation);
+    activeRun = null;
+    if (discardWorker && worker) {
+      worker.terminate();
+      worker = null;
+    }
+    status.textContent = message;
+    runButton.disabled = false;
+    newTarget.disabled = false;
+    stopButton.disabled = true;
+  }
+
+  function replay(data) {
+    clearTimeout(timeout);
+    log.textContent = data.output || '';
+    log.hidden = !data.output;
+    const positions = data.positions || [];
+    let step = 0;
+    function next() {
+      if (step < positions.length) {
+        showPosition(positions[step], step + 1);
+        step++;
+        animation = setTimeout(next, reducedMotion.matches ? 0 : 145);
+        return;
+      }
+      const finalPosition = positions.at(-1) ?? demoStart;
+      const reached = Math.abs(targets[targetIndex] - finalPosition) <= 1;
+      finish(data.error ? data.error : reached ? 'Alvo atingido!' : 'Programa concluído. Ajuste o código e tente novamente.');
+    }
+    status.textContent = 'Reproduzindo movimentos…';
+    next();
+  }
+
+  function run() {
+    const code = mode === 'python' ? editor.value : python.pythonGenerator.workspaceToCode(workspace);
+    if (!code.trim()) {
+      status.textContent = 'Adicione comandos antes de executar.';
+      return;
+    }
+    showPosition(demoStart);
+    log.hidden = true;
+    log.textContent = '';
+    runButton.disabled = true;
+    newTarget.disabled = true;
+    stopButton.disabled = false;
+    status.textContent = worker ? 'Executando…' : 'Carregando Python…';
+    activeRun = {code, start:demoStart, target:targets[targetIndex]};
+    try {
+      if (!worker) {
+        const url = URL.createObjectURL(new Blob(['(' + runtimeWorker.toString() + ')();'], {type:'text/javascript'}));
+        try {
+          worker = new Worker(url);
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+        worker.onerror = () => finish('Falha ao carregar o Python. Tente novamente.', true);
+        worker.onmessage = ({data}) => {
+          if (!activeRun) return;
+          if (data.ready) {
+            clearTimeout(timeout);
+            status.textContent = 'Executando…';
+            timeout = setTimeout(() => finish('Execução interrompida após 3 segundos. Verifique os laços do programa.', true), 3000);
+          } else {
+            replay(data);
+          }
+        };
+      }
+      timeout = setTimeout(() => finish('O carregamento do Python demorou demais. Tente novamente.', true), 25000);
+      worker.postMessage(activeRun);
+    } catch {
+      finish('Não foi possível abrir o ambiente Python neste navegador.', true);
+    }
+  }
+
+  let lastGenerated = example;
+  editor.value = example;
+  byId('mode-blocks').addEventListener('click', () => selectMode('blocks'));
+  byId('mode-python').addEventListener('click', () => selectMode('python'));
   newTarget.addEventListener('click', () => {
-    destinationIndex = (destinationIndex + 1) % destinations.length;
-    track.style.setProperty('--destination', destinations[destinationIndex] + '%');
-    updatePosition();
+    targetIndex = (targetIndex + 1) % targets.length;
+    showPosition(demoStart);
+    log.hidden = true;
+    status.textContent = 'Novo alvo definido.';
   });
-  position.addEventListener('input', updatePosition);
-  updatePosition();
+  stopButton.addEventListener('click', () => finish('Execução interrompida.', true));
+  runButton.addEventListener('click', run);
+  showPosition(demoStart);
+  try {
+    setupBlocks();
+  } catch {
+    byId('mode-blocks').disabled = true;
+    selectMode('python');
+    status.textContent = 'O editor de blocos não carregou. Você pode usar o editor Python.';
+  }
 </script>
 </body>
 </html>
