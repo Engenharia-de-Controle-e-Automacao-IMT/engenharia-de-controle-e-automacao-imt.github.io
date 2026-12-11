@@ -48,6 +48,16 @@ footer{border-block:0;margin-top:1rem}
 .team-results caption{text-align:left;color:var(--soft);font-weight:700;padding-bottom:.5rem}
 .team-results th,.team-results td{text-align:left;padding:.48rem clamp(.35rem,2vw,.85rem);border:1px solid var(--line);overflow-wrap:anywhere}
 .team-results th{color:var(--accent);background:var(--bg)}
+.event-years ul{padding-inline-start:1.2rem;margin:.6rem 0 0}
+.event-years li+li{margin-top:.35rem}
+.ranking-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem;margin:1rem 0 1.35rem}
+.ranking-stats div,.event-results{background:var(--panel);border:1px solid var(--line);border-radius:.55rem;padding:.7rem .9rem}
+.ranking-stats dd{margin:0;font-size:1.25rem;font-weight:750;color:var(--accent)}
+.event-results{margin:.6rem 0;scroll-margin-top:.75rem}
+.event-results summary{cursor:pointer;font-weight:700}
+.event-results summary small{display:inline-block;margin-left:.35rem;color:var(--soft);font-weight:400}
+.event-results .team-results{margin-top:.65rem}
+.event-results td:nth-child(2),.event-results td:nth-child(3){overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -75,39 +85,833 @@ footer{border-block:0;margin-top:1rem}
   </section>
   <section class="section" id="competicoes">
     <h2>Competições</h2>
-    <p>Veja algumas participações da equipe registradas pela RoboCore.</p>
-    <div class="team-layout competition-list">
-      <article><h3>RoboChallenge Brasil</h3><p>Edições de 2023, 2024 e 2025</p><a href="https://rank.robocore.net/history/4691" aria-label="Ver registro de RoboChallenge Brasil na RoboCore">Ver registro</a></article>
-      <article><h3>RoboCore Experience (RCX)</h3><p>Mauá 2026 e Campus Party Brasil 15 e 16</p><a href="https://rank.robocore.net/history/4691" aria-label="Ver registro de RoboCore Experience (RCX) na RoboCore">Ver registro</a></article>
-      <article><h3>RSM Challenge</h3><p>Edições de 2023, 2024 e 2025</p><a href="https://rank.robocore.net/history/4691" aria-label="Ver registro de RSM Challenge na RoboCore">Ver registro</a></article>
-      <article><h3>IRONCup</h3><p>Edição de 2026</p><a href="https://rank.robocore.net/history/7146" aria-label="Ver registro de IRONCup na RoboCore">Ver registro</a></article>
-      <article><h3>Tech Arena</h3><p>Edição de 2025</p><a href="https://rank.robocore.net/history/7144" aria-label="Ver registro de Tech Arena na RoboCore">Ver registro</a></article>
-      <article><h3>Winter Challenge</h3><p>10ª e 14ª edições</p><a href="https://rank.robocore.net/history/1341" aria-label="Ver registro de Winter Challenge na RoboCore">Ver registro</a></article>
+    <p>Histórico de 29 eventos registrados no RankMT. Selecione uma edição para ver as classificações da equipe.</p>
+    <div class="team-layout event-years">
+      <article><h3>2026</h3><ul><li><a href="#resultado-rcx-2026">RCX 2026 - Mauá</a></li><li><a href="#resultado-rsm-2026">RSM Challenge Internacional 2026</a></li><li><a href="#resultado-ironcup-2026">IRONCup 2026</a></li></ul></article>
+      <article><h3>2025</h3><ul><li><a href="#resultado-techarena-2025">Tech Arena 2025</a></li><li><a href="#resultado-rcbr-2025">RoboChallenge Brasil 2025</a></li><li><a href="#resultado-rsm-2025">RSM Challenge Internacional 2025</a></li><li><a href="#resultado-ironcup-2025">IRONCup 2025</a></li></ul></article>
+      <article><h3>2024</h3><ul><li><a href="#resultado-rcbr-2024">RoboChallenge Brasil 2024</a></li><li><a href="#resultado-rcx-cpbr16">RCX - CPBR16</a></li><li><a href="#resultado-rsm-2024">RSM Challenge Internacional 2024</a></li></ul></article>
+      <article><h3>2023</h3><ul><li><a href="#resultado-rcx-cpbr15">RCX - CPBR15</a></li><li><a href="#resultado-rcbr-2023">RoboChallenge Brasil 2023</a></li><li><a href="#resultado-rsm-2023">RSM Challenge 2023</a></li></ul></article>
+      <article><h3>2022</h3><ul><li><a href="#resultado-rcx-cpbr14">RCX - CPBR14</a></li><li><a href="#resultado-rcbr-2022">RoboChallenge Brasil 2022</a></li></ul></article>
+      <article><h3>2021</h3><ul><li><a href="#resultado-ironcup-2021">IRONCup 2021</a></li></ul></article>
+      <article><h3>2018</h3><ul><li><a href="#resultado-wc14">Winter Challenge 14ª Edição</a></li></ul></article>
+      <article><h3>2017</h3><ul><li><a href="#resultado-wc13">Winter Challenge 13ª Edição</a></li></ul></article>
+      <article><h3>2016</h3><ul><li><a href="#resultado-wc12">Winter Challenge 12ª Edição</a></li></ul></article>
+      <article><h3>2015</h3><ul><li><a href="#resultado-sc3">Summer Challenge 3ª Edição</a></li><li><a href="#resultado-wc11">Winter Challenge 11ª Edição</a></li><li><a href="#resultado-campus-party-2015">Campus Party 2015</a></li></ul></article>
+      <article><h3>2014</h3><ul><li><a href="#resultado-wcx">Winter Challenge 10ª Edição</a></li></ul></article>
+      <article><h3>2013</h3><ul><li><a href="#resultado-wc9">Winter Challenge 9ª Edição</a></li></ul></article>
+      <article><h3>2012</h3><ul><li><a href="#resultado-sc2">Summer Challenge 2ª Edição</a></li><li><a href="#resultado-wc8">Winter Challenge 8ª Edição</a></li></ul></article>
+      <article><h3>2011</h3><ul><li><a href="#resultado-wc7">Winter Challenge 7ª Edição</a></li><li><a href="#resultado-sc1">Summer Challenge 1ª Edição</a></li></ul></article>
+      <article><h3>2010</h3><ul><li><a href="#resultado-wc6">Winter Challenge 6ª Edição</a></li></ul></article>
     </div>
-    <p><a class="button" href="https://events.robocore.net/teams/267">Ver equipe e robôs cadastrados na RoboCore</a></p>
   </section>
   <section class="section" id="resultados">
     <h2>Resultados</h2>
-    <p>Na RoboCore Experience (RCX) 2026, realizada na Mauá de 9 a 12 de outubro, a equipe conquistou 12 colocações no pódio, com cinco primeiros lugares, três segundos e quatro terceiros.</p>
-    <table class="team-results">
-      <caption>Pódios da Kimauánisso na RCX 2026 · Mauá</caption>
-      <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
-      <tbody>
-        <tr><td>1º lugar</td><td>Romulus</td><td>Mini - 500g (Auto)</td></tr>
-        <tr><td>1º lugar</td><td>Jason Statham</td><td>LEGO - 1kg (Auto)</td></tr>
-        <tr><td>1º lugar</td><td>Gyarados (AUTO)</td><td>3kg (Auto)</td></tr>
-        <tr><td>1º lugar</td><td>Frank (RC)</td><td>3kg (R/C)</td></tr>
-        <tr><td>1º lugar</td><td>Mini Might Hockey</td><td>HockeyBot</td></tr>
-        <tr><td>2º lugar</td><td>Biribinha Antômica</td><td>Antweight - 454g / 1lb</td></tr>
-        <tr><td>2º lugar</td><td>Jackie Chan</td><td>LEGO - 1kg (Auto)</td></tr>
-        <tr><td>2º lugar</td><td>Stuart Micro</td><td>Classic</td></tr>
-        <tr><td>3º lugar</td><td>Cheiro de Lixo</td><td>Mini - 500g (Auto)</td></tr>
-        <tr><td>3º lugar</td><td>Dragonite</td><td>3kg (Auto)</td></tr>
-        <tr><td>3º lugar</td><td>Gyarados (RC)</td><td>3kg (R/C)</td></tr>
-        <tr><td>3º lugar</td><td>Remus</td><td>Mini - 500g (R/C)</td></tr>
-      </tbody>
-    </table>
-    <p><a class="button" href="https://events.robocore.net/teams/267/results">Ver todas as classificações na RoboCore</a></p>
+    <p>Histórico da Kimauánisso no RankMT, consultado em 11 de dezembro de 2026.</p>
+    <dl class="ranking-stats">
+      <div><dt>Posição no ranking histórico</dt><dd>1º lugar</dd></div>
+      <div><dt>Primeiros lugares</dt><dd>88</dd></div>
+      <div><dt>Pódios</dt><dd>207</dd></div>
+      <div><dt>Classificações registradas</dt><dd>537</dd></div>
+    </dl>
+    <details class="event-results" id="resultado-rcx-2026" open>
+      <summary>RCX 2026 - Mauá <small>38 classificações · 12 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em RCX 2026 - Mauá">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>ROMULUS</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>1º</td><td>JASON STATHAM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>FRANK (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>1º</td><td>GYARADOS (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>1º</td><td>MINI MIGHT HOCKEY</td><td>Hockeybot</td></tr>
+          <tr><td>2º</td><td>BIRIBINHA ANTOMICA</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>2º</td><td>JACKIE CHAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>STUART MICRO</td><td>Classic</td></tr>
+          <tr><td>3º</td><td>REMUS</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>3º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>3º</td><td>GYARADOS (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>3º</td><td>DRAGONITE</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>4º</td><td>PAUL LOGAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>PACOCA (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>4º</td><td>PAPA-METROS</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>5º</td><td>CHARMANDER</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>5º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>FRANK (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>6º</td><td>CHICO REDE</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>6º</td><td>CYCLOP</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>6º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>6º</td><td>DRAGONITE RC</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>7º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>8º</td><td>BUFO REGULARIS</td><td>Plastic Ant</td></tr>
+          <tr><td>8º</td><td>BIRIBINHA ATOMICA</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>8º</td><td>BONANZA</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>8º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>B-127</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>9º</td><td>COVENANT</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>10º</td><td>TIA TURBINA</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>11º</td><td>RAZANT</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>12º</td><td>BEETLELEIBE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>12º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>12º</td><td>BRUCELEE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>13º</td><td>BIRIBEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>15º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>15º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>16º</td><td>KUNG LAO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/rcx-2026">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-rsm-2026">
+      <summary>RSM Challenge Internacional 2026 <small>34 classificações · 15 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em RSM Challenge Internacional 2026">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>BIRIBINHA ANTOMICA</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>1º</td><td>COVENANT</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>1º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>PACOCA (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>1º</td><td>BONANZA</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>1º</td><td>ORNITOPERRY</td><td>Mini Sumô - 500g Junior (Auto)</td></tr>
+          <tr><td>2º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>2º</td><td>PICA PAU</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>CHARIZARD (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>2º</td><td>CHUCKJR</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>CHARMANDER</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>3º</td><td>ROMULUS</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>3º</td><td>GYARADOS (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>3º</td><td>DRAGONITE RC</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>3º</td><td>REMUS</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>4º</td><td>JASON STATHAM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>FRANK (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>4º</td><td>AL PACINO</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>CHARMELEON</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>7º</td><td>JACKIE CHAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>7º</td><td>MEGA CHARIZARD</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>8º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>BRUCELEE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>9º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>10º</td><td>PAPA-METROS</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>11º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>13º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>14º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>15º</td><td>RAZANT</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>16º</td><td>KIRA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>16º</td><td>CHICO REDE</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>19º</td><td>H-1</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>22º</td><td>NISSIN</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>26º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/rsm-2026">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-ironcup-2026">
+      <summary>IRONCup 2026 <small>27 classificações · 7 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em IRONCup 2026">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>GYARADOS (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>1º</td><td>CHARMANDER</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>2º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>DRAGONITE</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>2º</td><td>DRAGONITE RC</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>2º</td><td>REMUS</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>3º</td><td>ROMULUS</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>4º</td><td>BIRIBINHA ANTOMICA</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>4º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>4º</td><td>FRANK (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>5º</td><td>BRUCELEE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>PACOCA (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>6º</td><td>COVENANT</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>6º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>7º</td><td>PAPA-METROS</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>8º</td><td>RAZANT</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>8º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>9º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>11º</td><td>PICA PAU</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>12º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>13º</td><td>JACKIE CHAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>14º</td><td>KIRA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>14º</td><td>JASON STATHAM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>14º</td><td>CHICO REDE</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>15º</td><td>H-1</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>15º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/ironcup-2026">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-techarena-2025">
+      <summary>Tech Arena 2025 <small>2 classificações · 1 pódio</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Tech Arena 2025">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>BIRIBINHA ANTOMICA</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>5º</td><td>BIRIBEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/techarena-2025">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-rcbr-2025">
+      <summary>RoboChallenge Brasil 2025 <small>33 classificações · 10 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em RoboChallenge Brasil 2025">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>ROMULUS</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>1º</td><td>GYARADOS (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>1º</td><td>CHUCKJR</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>REMUS</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>2º</td><td>CHARMELEON</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>CHARMANDER</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>2º</td><td>ORNITOPERRY</td><td>Mini Sumô - 500g Junior (Auto)</td></tr>
+          <tr><td>3º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>3º</td><td>DRAGONITE</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>3º</td><td>DRAGONITE RC</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>4º</td><td>JACKIE CHAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>CHARIZARD (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>4º</td><td>FRANK (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>4º</td><td>PAPA-METROS</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>5º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>AL PACINO</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>NISSIN</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>6º</td><td>FNPG</td><td>Cupim - 454g / 1lb</td></tr>
+          <tr><td>8º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>9º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>9º</td><td>RICARDINHO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>10º</td><td>BEETLELEIBE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>10º</td><td>JASON STATHAM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>10º</td><td>BRUCELEE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>11º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>12º</td><td>RAZANT</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>12º</td><td>PICA PAU</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>12º</td><td>KIRA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>13º</td><td>CHICO REDE</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>14º</td><td>COVENANT</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>16º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/rcbr-2025">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-rsm-2025">
+      <summary>RSM Challenge Internacional 2025 <small>32 classificações · 9 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em RSM Challenge Internacional 2025">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>BIRIBINHA ANTOMICA</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>1º</td><td>CHARIZARD (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>1º</td><td>FRANK (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>1º</td><td>AL PACINO</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>REMUS</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>2º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>2º</td><td>GYARADOS (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>2º</td><td>CHARMANDER</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>3º</td><td>CHARMELEON</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>JACKIE CHAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>GYARADOS (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>5º</td><td>CHARMANDER (AUTO)</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>5º</td><td>ROMULUS</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>5º</td><td>NISSIN</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>5º</td><td>FNPG</td><td>Cupim - 454g / 1lb</td></tr>
+          <tr><td>6º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>6º</td><td>CHUCKJR</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>9º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>10º</td><td>BRUCELEE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>11º</td><td>JASON STATHAM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>12º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>12º</td><td>DOBBY</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>12º</td><td>SURUCUPIM</td><td>Cupim - 454g / 1lb</td></tr>
+          <tr><td>13º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>13º</td><td>RICARDINHO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>14º</td><td>KIRA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>15º</td><td>BEETLELEIBE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>15º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>16º</td><td>PAPA-METROS</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>17º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>18º</td><td>RAZANT</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>19º</td><td>PICA PAU</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/rsm-2025">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-ironcup-2025">
+      <summary>IRONCup 2025 <small>8 classificações · 6 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em IRONCup 2025">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>1º</td><td>GYARADOS (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>1º</td><td>CHARIZARD (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>1º</td><td>CHARMANDER</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>2º</td><td>GYARADOS (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>3º</td><td>CHARIZARD (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>4º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>9º</td><td>NISSIN</td><td>Mini Sumô - 500g (R/C)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/ironcup-2025">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-rcbr-2024">
+      <summary>RoboChallenge Brasil 2024 <small>35 classificações · 16 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em RoboChallenge Brasil 2024">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>BIRIBINHA ANTOMICA</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>1º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>1º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>CHARIZARD (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>1º</td><td>PACOCA (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>1º</td><td>CHUCKJR</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>CHARMANDER</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>1º</td><td>STUART MICRO</td><td>Classic</td></tr>
+          <tr><td>2º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>2º</td><td>JASON STATHAM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>ELEVEN (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>2º</td><td>ELEVEN (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>2º</td><td>POWER GUIDO</td><td>Cupim - 454g / 1lb</td></tr>
+          <tr><td>3º</td><td>CHARMANDER (AUTO)</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>3º</td><td>FRANK (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>3º</td><td>CHARMELEON</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>PAPA-METROS</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>4º</td><td>HUDSON HORNET</td><td>Seguidor de Linha Júnior</td></tr>
+          <tr><td>4º</td><td>PATOLINO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>6º</td><td>BEETLELEIBE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>6º</td><td>AUGUSTO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>6º</td><td>BRUCELEE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>6º</td><td>NISSIN</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>7º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>7º</td><td>JACKIE CHAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>CONTRA</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>8º</td><td>CHARIZARD (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>9º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>9º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>10º</td><td>KIRA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>11º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>13º</td><td>RAZANT</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>13º</td><td>RICARDINHO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>14º</td><td>MANEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>15º</td><td>CALVEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/rcbr-2024">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-rcx-cpbr16">
+      <summary>RCX - CPBR16 <small>33 classificações · 14 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em RCX - CPBR16">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>BIRIBINHA ANTOMICA</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>1º</td><td>CHARMANDER (AUTO)</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>1º</td><td>JASON STATHAM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>ELEVEN (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>1º</td><td>PACOCA (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>1º</td><td>CHARMANDER</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>2º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>2º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>CHARIZARD (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>2º</td><td>CHARIZARD (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>2º</td><td>POWER GUIDO</td><td>Cupim - 454g / 1lb</td></tr>
+          <tr><td>3º</td><td>ELEVEN (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>3º</td><td>RODNEY TURBININHA</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>3º</td><td>NISSIN</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>4º</td><td>PAPA-METROS</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>5º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>FRANK (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>5º</td><td>PATOLINO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>6º</td><td>JACKIE CHAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>6º</td><td>HOCKEY BALBOA</td><td>Mini (3,4kg)</td></tr>
+          <tr><td>6º</td><td>SURUCUPIM</td><td>Cupim - 454g / 1lb</td></tr>
+          <tr><td>7º</td><td>CONTRA</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>7º</td><td>KIRA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>BIRIBINHA ATOMICA</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>8º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>9º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>9º</td><td>PICA PAU</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>13º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>14º</td><td>MANEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>16º</td><td>BEETLELEIBE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>16º</td><td>RICARDINHO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>18º</td><td>RAZANT</td><td>Antweight - 454g / 1lb</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/rcx-cpbr16">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-rsm-2024">
+      <summary>RSM Challenge Internacional 2024 <small>33 classificações · 10 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em RSM Challenge Internacional 2024">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>JACKIE CHAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>CHARMELEON</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>POWER GUIDO</td><td>Cupim - 454g / 1lb</td></tr>
+          <tr><td>2º</td><td>BRUCELEE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>CHARIZARD (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>2º</td><td>ELEVEN (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>3º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>3º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>NISSIN</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>3º</td><td>SURUCUPIM</td><td>Cupim - 454g / 1lb</td></tr>
+          <tr><td>4º</td><td>CONTRA</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>4º</td><td>JASON STATHAM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>PAPA-METROS</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>4º</td><td>HOCKEY BALBOA</td><td>Mini (3,4kg)</td></tr>
+          <tr><td>5º</td><td>RAZANT</td><td>Antweight - 454g / 1lb</td></tr>
+          <tr><td>5º</td><td>PICA PAU</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>ELEVEN (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>5º</td><td>RODNEY TURBININHA</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>6º</td><td>BEETLELEIBE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>6º</td><td>CHARIZARD (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>6º</td><td>AL PACINO</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>9º</td><td>PACOCA (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>9º</td><td>RICARDINHO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>10º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>10º</td><td>FRANK (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>11º</td><td>MANEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>11º</td><td>ZUMBEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>11º</td><td>KIRA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>12º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>12º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>13º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>15º</td><td>PATOLINO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>16º</td><td>CHARMANDER (AUTO)</td><td>Mini Sumô - 500g (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/rsm-2024">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-rcx-cpbr15">
+      <summary>RCX - CPBR15 <small>30 classificações · 15 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em RCX - CPBR15">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>CONTRA</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>1º</td><td>KARATE KID</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>CHARIZARD (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>1º</td><td>PACOCA (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>1º</td><td>PAPA-METROS</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>1º</td><td>NISSIN</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>2º</td><td>BRUCELEE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>FRANK (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>2º</td><td>DOBBY</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>2º</td><td>DOBBY (PERSEGUIDOR)</td><td>Perseguidor</td></tr>
+          <tr><td>3º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>3º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>FRANK (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>3º</td><td>HOCKEY BALBOA</td><td>Mini (3,4kg)</td></tr>
+          <tr><td>3º</td><td>PATOLINO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>4º</td><td>BEETLELEIBE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>4º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>ELEVEN (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>5º</td><td>BIRIBINHA ATOMICA</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>5º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>5º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>ELEVEN (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>5º</td><td>RICARDINHO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>6º</td><td>CHARMANDER (AUTO)</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>6º</td><td>CHARIZARD (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>7º</td><td>PICA PAU</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>11º</td><td>KIRA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>13º</td><td>CHARMANDER</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>14º</td><td>ZUMBEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>15º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/rcx-cpbr15">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-rcbr-2023">
+      <summary>RoboChallenge Brasil 2023 <small>32 classificações · 16 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em RoboChallenge Brasil 2023">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>BEETLELEIBE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>1º</td><td>CONTRA</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>1º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>ELEVEN (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>1º</td><td>PAPA-METROS</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>1º</td><td>CHARMELEON</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>PATOLINO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>1º</td><td>DOBBY (PERSEGUIDOR)</td><td>Perseguidor</td></tr>
+          <tr><td>2º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>ELEVEN (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>2º</td><td>FRANK (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>2º</td><td>DOBBY</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>2º</td><td>NISSIN</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>3º</td><td>PICA PAU</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>CHARIZARD (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>3º</td><td>DOC HUDSON (PERSEGUIDOR)</td><td>Perseguidor</td></tr>
+          <tr><td>4º</td><td>ZUMBEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>4º</td><td>CHARMANDER (AUTO)</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>4º</td><td>CHARIZARD (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>4º</td><td>HOCKEY BALBOA</td><td>Mini (3,4kg)</td></tr>
+          <tr><td>5º</td><td>KIRA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>6º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>6º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>7º</td><td>KARATE KID</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>7º</td><td>BORA BILL</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>DOC HUDSON</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>9º</td><td>BRUCELEE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>9º</td><td>ICHIGO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>9º</td><td>MENINO RECEBA!!!</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>10º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>12º</td><td>RICARDINHO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/rcbr-2023">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-rsm-2023">
+      <summary>RSM Challenge 2023 <small>25 classificações · 6 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em RSM Challenge 2023">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>ELEVEN (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>1º</td><td>PACOCA (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>1º</td><td>PAPA-METROS</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>2º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>KIRA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>CHARIZARD (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>4º</td><td>FRANK (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>4º</td><td>DOBBY</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>4º</td><td>NISSIN</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>5º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>RICARDINHO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>6º</td><td>ZUMBEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>6º</td><td>PICA PAU</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>6º</td><td>CHARIZARD (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>7º</td><td>BRUCELEE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>CONTRA</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>9º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>10º</td><td>KARATE KID</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>10º</td><td>ELEVEN (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>11º</td><td>BEETLELEIBE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>13º</td><td>CHARMANDER (AUTO)</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>14º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>17º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>19º</td><td>PATOLINO</td><td>Mini Sumô - 500g (R/C)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/rsm-2023">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-rcx-cpbr14">
+      <summary>RCX - CPBR14 <small>21 classificações · 11 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em RCX - CPBR14">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>PACOCA (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>2º</td><td>MINI RECRUTA</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>2º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>CHARIZARD (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>2º</td><td>DOBBY</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>2º</td><td>PAK MAN</td><td>Exposição</td></tr>
+          <tr><td>3º</td><td>MINI RICO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>3º</td><td>ZIRIGUIDUM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>PACOCA (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>3º</td><td>BANGUELA (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>4º</td><td>ULTRAT</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>ELEVEN (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>5º</td><td>SIDE BY CHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>ELEVEN (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>7º</td><td>MINI CAPITAO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>7º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>7º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>12º</td><td>MINI KOWALSKI</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>13º</td><td>BRUCELEE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>14º</td><td>ZUMBEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/rcx-cpbr14">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-rcbr-2022">
+      <summary>RoboChallenge Brasil 2022 <small>33 classificações · 13 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em RoboChallenge Brasil 2022">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>CONTRA</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>1º</td><td>KEANUREEVES</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>PACOCA (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>1º</td><td>DOBBY</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>1º</td><td>BALBOA JR</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>ELEVEN (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>2º</td><td>FRANK (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>2º</td><td>KIRA JR</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>PICA PAU</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>PACOCA</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>3º</td><td>ULTRA T JR</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>AYRTON</td><td>Seguidor de Linha Júnior</td></tr>
+          <tr><td>4º</td><td>KIRA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>ELEVEN (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>5º</td><td>VIN DIESEL</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>CHARMANDER</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>7º</td><td>BATMAN</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>7º</td><td>BRUCELEE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>7º</td><td>ULTRAT</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>7º</td><td>SNUFFLES</td><td>Mini Sumô - 500g (R/C)</td></tr>
+          <tr><td>8º</td><td>VANDAMME</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>WILL SMITH</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>BALBOA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>PACOCA (AUTO)</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>9º</td><td>CHEIRO DE LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>9º</td><td>TOM CRUISE</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>10º</td><td>ZUMBEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>10º</td><td>BARBA BRANCA</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>10º</td><td>CHARIZARD (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>10º</td><td>BANGUELA (RC)</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>11º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>11º</td><td>ZIRIGUIDUM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/rcbr-2022">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-ironcup-2021">
+      <summary>IRONCup 2021 <small>4 classificações · 0 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em IRONCup 2021">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>8º</td><td>CHUCK NORRIS NO EAD</td><td>Sumô Lego - 1kg Remoto (Auto)</td></tr>
+          <tr><td>9º</td><td>THE MINI MIGHTY DUCKS</td><td>Mini Remoto (3,4kg)</td></tr>
+          <tr><td>12º</td><td>ESPALHA BIT AUTO</td><td>Mini Sumô - 500g Remoto (Auto)</td></tr>
+          <tr><td>20º</td><td>ESPALHA BIT RC</td><td>Mini Sumô - 500g Remoto (R/C)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/ironcup-2021">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-wc14">
+      <summary>Winter Challenge 14ª Edição <small>17 classificações · 7 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Winter Challenge 14ª Edição">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>LUIZ O ESPALHA LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>1º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>DOLGORSUREN DAGVADORJ AUTO</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>1º</td><td>ALPHA</td><td>Exposição</td></tr>
+          <tr><td>2º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>CAIPILOTO</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>3º</td><td>WD</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>LEGOTRON</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>PACOCA</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>5º</td><td>ELEVINHO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>5º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>ELEVEN</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>5º</td><td>THE MIGHTY DUCKS HOCKEY TEAM</td><td>Hockey Pro</td></tr>
+          <tr><td>7º</td><td>DOLGORSUREN DAGVADORJ JR</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>7º</td><td>ZIRIGUIDUM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>10º</td><td>MARADONA</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>11º</td><td>ZUMBEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/wc14">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-wc13">
+      <summary>Winter Challenge 13ª Edição <small>17 classificações · 9 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Winter Challenge 13ª Edição">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>ELEVINHO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>1º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>PACOCA</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>2º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>WD</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>ZIRIGUIDUM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>TREKKINHO</td><td>Trekking Pro</td></tr>
+          <tr><td>3º</td><td>CHUCKJR</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>KIMAUAUAU</td><td>Exposição</td></tr>
+          <tr><td>4º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>CHINAINBOX</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>ROGER FEATHER</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>5º</td><td>THE MIGHTY DUCKS HOCKEY TEAM</td><td>Hockey Pro</td></tr>
+          <tr><td>9º</td><td>LUIZ O ESPALHA LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>9º</td><td>ELEVEN</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>10º</td><td>MARADONA</td><td>Seguidor de Linha Pro</td></tr>
+          <tr><td>15º</td><td>VALMIR</td><td>Hobbyweight - 5,44kg / 12lb</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/wc13">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-wc12">
+      <summary>Winter Challenge 12ª Edição <small>17 classificações · 3 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Winter Challenge 12ª Edição">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>WD</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>TREKKINHO</td><td>Trekking Pro</td></tr>
+          <tr><td>2º</td><td>CHUCKJR</td><td>Sumô Lego Junior - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>KAZAUM</td><td>Seguidor de Linha Júnior</td></tr>
+          <tr><td>5º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>5º</td><td>ELEVEN</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>8º</td><td>DOLGORSUREN DAGVADORJ AUTO</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>8º</td><td>THE MIGHTY DUCKS HOCKEY TEAM</td><td>Hockey Pro</td></tr>
+          <tr><td>10º</td><td>ELEVINHO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>10º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>12º</td><td>VALMIR</td><td>Hobbyweight - 5,44kg / 12lb</td></tr>
+          <tr><td>12º</td><td>ROGER FEATHER</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>12º</td><td>ZIRIGUIDUM</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>12º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>13º</td><td>LUIZ O ESPALHA LIXO</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>15º</td><td>DOLGORSUREN DAGVADORJ JR</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>27º</td><td>MARADONA</td><td>Seguidor de Linha Pro</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/wc12">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-sc3">
+      <summary>Summer Challenge 3ª Edição <small>9 classificações · 3 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Summer Challenge 3ª Edição">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>DOLGORSUREN DAGVADORJ JR</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>1º</td><td>DOLGORSUREN DAGVADORJ AUTO</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>3º</td><td>VALMIR</td><td>Hobbyweight - 5,44kg / 12lb</td></tr>
+          <tr><td>4º</td><td>TREKKINHO</td><td>Trekking Pro</td></tr>
+          <tr><td>5º</td><td>BIRIBINHA ATOMICA</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>7º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>7º</td><td>ELEVEN</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>13º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>14º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/sc3">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-wc11">
+      <summary>Winter Challenge 11ª Edição <small>10 classificações · 3 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Winter Challenge 11ª Edição">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>1º</td><td>TREKKINHO</td><td>Trekking Pro</td></tr>
+          <tr><td>2º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>DOLGORSUREN DAGVADORJ AUTO</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>7º</td><td>DOLGORSUREN DAGVADORJ JR</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>8º</td><td>THE MIGHTY DUCKS HOCKEY TEAM</td><td>Hockey Pro</td></tr>
+          <tr><td>9º</td><td>BIRIBINHA ATOMICA</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>14º</td><td>ELEVEN</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>30º</td><td>MARADONA</td><td>Seguidor de Linha Pro</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/wc11">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-campus-party-2015">
+      <summary>Campus Party 2015 <small>1 classificação · 1 pódio</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Campus Party 2015">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>BIRIBINHA ATOMICA</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/campus-party-2015">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-wcx">
+      <summary>Winter Challenge 10ª Edição <small>13 classificações · 2 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Winter Challenge 10ª Edição">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>2º</td><td>TREKKINHO</td><td>Trekking Pro</td></tr>
+          <tr><td>3º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>THE MIGHTY DUCKS HOCKEY TEAM</td><td>Hockey Pro</td></tr>
+          <tr><td>5º</td><td>BIRIBINHA ATOMICA</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>6º</td><td>HADES</td><td>Lightweight - 27,2kg / 60lb</td></tr>
+          <tr><td>6º</td><td>DOLGORSUREN DAGVADORJ AUTO</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>7º</td><td>THE GODFATHER</td><td>Middleweight - 54,4kg / 120lb</td></tr>
+          <tr><td>7º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>9º</td><td>DOLGORSUREN DAGVADORJ JR</td><td>Mini Sumô - 500g (Auto)</td></tr>
+          <tr><td>12º</td><td>ELEVEN</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>13º</td><td>ZUMBEETLE</td><td>Beetleweight - 1,36kg / 3lb</td></tr>
+          <tr><td>13º</td><td>VALMIR</td><td>Hobbyweight - 5,44kg / 12lb</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/wcx">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-wc9">
+      <summary>Winter Challenge 9ª Edição <small>8 classificações · 3 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Winter Challenge 9ª Edição">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>2º</td><td>BIRIBINHA ATOMICA</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>2º</td><td>THE MIGHTY DUCKS HOCKEY TEAM</td><td>Hockey Pro</td></tr>
+          <tr><td>3º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>ELEVEN</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>5º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>VALMIR</td><td>Hobbyweight - 5,44kg / 12lb</td></tr>
+          <tr><td>8º</td><td>DOLGORSUREN DAGVADORJ AUTO</td><td>Sumô 3kg (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/wc9">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-sc2">
+      <summary>Summer Challenge 2ª Edição <small>8 classificações · 2 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Summer Challenge 2ª Edição">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>ELEVEN</td><td>Sumô 3kg (R/C)</td></tr>
+          <tr><td>5º</td><td>THE MIGHTY DUCKS HOCKEY TEAM</td><td>Hockey Pro</td></tr>
+          <tr><td>6º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>8º</td><td>DOLGORSUREN DAGVADORJ AUTO</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>10º</td><td>BIRIBINHA ATOMICA</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>15º</td><td>VALMIR</td><td>Hobbyweight - 5,44kg / 12lb</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/sc2">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-wc8">
+      <summary>Winter Challenge 8ª Edição <small>6 classificações · 3 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Winter Challenge 8ª Edição">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>BIRIBINHA ATOMICA</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>4º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>4º</td><td>DOLGORSUREN DAGVADORJ AUTO</td><td>Sumô 3kg (Auto)</td></tr>
+          <tr><td>5º</td><td>ELEVEN</td><td>Sumô 3kg (R/C)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/wc8">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-wc7">
+      <summary>Winter Challenge 7ª Edição <small>4 classificações · 3 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Winter Challenge 7ª Edição">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>BIRIBINHA ATOMICA</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>3º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>6º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/wc7">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-sc1">
+      <summary>Summer Challenge 1ª Edição <small>4 classificações · 4 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Summer Challenge 1ª Edição">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>BIRIBINHA ATOMICA</td><td>Featherweight - 13,6kg / 30lb</td></tr>
+          <tr><td>1º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/sc1">Ver evento no RankMT</a></p>
+    </details>
+    <details class="event-results" id="resultado-wc6">
+      <summary>Winter Challenge 6ª Edição <small>3 classificações · 3 pódios</small></summary>
+      <table class="team-results" aria-label="Classificações da equipe em Winter Challenge 6ª Edição">
+        <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+        <tbody>
+          <tr><td>1º</td><td>CHUCK NORRIS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>2º</td><td>JONINHAS</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+          <tr><td>3º</td><td>STALINHO</td><td>Sumô Lego - 1kg (Auto)</td></tr>
+        </tbody>
+      </table>
+      <p><a href="https://rankmt.com.br/evento/wc6">Ver evento no RankMT</a></p>
+    </details>
+    <p><a class="button" href="https://rankmt.com.br/kimauanisso">Consultar o perfil da equipe no RankMT</a></p>
   </section>
   <figure class="team-photo">
     <img src="assets/kimauanisso-equipe.webp" width="1440" height="960" alt="Equipe Kimauánisso reunida com troféus e as bandeiras da Mauá e da equipe">
@@ -124,5 +928,15 @@ footer{border-block:0;margin-top:1rem}
   </section>
 </main>
 <footer><div class="wrap"><span>Instituto Mauá de Tecnologia</span><a href="./">Voltar ao portal</a></div></footer>
+<script>
+  function openLinkedResults() {
+    const id = location.hash.slice(1);
+    if (!id.startsWith('resultado-')) return;
+    const results = document.getElementById(id);
+    if (results) results.open = true;
+  }
+  window.addEventListener('hashchange', openLinkedResults);
+  openLinkedResults();
+</script>
 </body>
 </html>
