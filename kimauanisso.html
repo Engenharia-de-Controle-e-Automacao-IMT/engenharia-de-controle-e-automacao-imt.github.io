@@ -44,6 +44,10 @@ footer{border-block:0;margin-top:1rem}
 .team-photo{margin:1.25rem 0 0}
 .team-photo img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:1rem}
 .team-photo figcaption{margin:.5rem 0 0;color:var(--soft);font-size:.88rem}
+.team-results{width:100%;border-collapse:collapse;background:var(--panel);font-size:clamp(.8rem,2.8vw,.95rem)}
+.team-results caption{text-align:left;color:var(--soft);font-weight:700;padding-bottom:.5rem}
+.team-results th,.team-results td{text-align:left;padding:.48rem clamp(.35rem,2vw,.85rem);border:1px solid var(--line);overflow-wrap:anywhere}
+.team-results th{color:var(--accent);background:var(--bg)}
 </style>
 </head>
 <body>
@@ -54,6 +58,7 @@ footer{border-block:0;margin-top:1rem}
       <a class="button" href="./">Início do portal</a>
       <a class="button" href="./#extensao">Extensão</a>
       <a class="button" href="#competicoes">Competições</a>
+      <a class="button" href="#resultados">Resultados</a>
     </nav>
   </div>
 </header>
@@ -70,10 +75,6 @@ footer{border-block:0;margin-top:1rem}
     </div>
     <img class="team-mark" src="data:image/jpeg;base64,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" width="150" height="150" alt="Símbolo da Kimauánisso Robotics Team">
   </section>
-  <figure class="team-photo">
-    <img src="assets/kimauanisso-equipe.webp" width="1440" height="960" alt="Equipe Kimauánisso reunida com troféus e as bandeiras da Mauá e da equipe">
-    <figcaption>A Kimauánisso reunida com seus troféus.</figcaption>
-  </figure>
   <section class="section" id="competicoes">
     <h2>Competições</h2>
     <p>Veja algumas participações da equipe registradas pela RoboCore.</p>
@@ -87,6 +88,33 @@ footer{border-block:0;margin-top:1rem}
     </div>
     <p><a class="button" href="https://events.robocore.net/teams/267">Ver equipe e robôs cadastrados na RoboCore</a></p>
   </section>
+  <section class="section" id="resultados">
+    <h2>Resultados</h2>
+    <p>Na RoboCore Experience (RCX) 2026, realizada na Mauá de 9 a 12 de outubro, a equipe conquistou 12 colocações no pódio, com cinco primeiros lugares, três segundos e quatro terceiros.</p>
+    <table class="team-results">
+      <caption>Pódios da Kimauánisso na RCX 2026 · Mauá</caption>
+      <thead><tr><th scope="col">Colocação</th><th scope="col">Robô</th><th scope="col">Categoria</th></tr></thead>
+      <tbody>
+        <tr><td>1º lugar</td><td>Romulus</td><td>Mini - 500g (Auto)</td></tr>
+        <tr><td>1º lugar</td><td>Jason Statham</td><td>LEGO - 1kg (Auto)</td></tr>
+        <tr><td>1º lugar</td><td>Gyarados (AUTO)</td><td>3kg (Auto)</td></tr>
+        <tr><td>1º lugar</td><td>Frank (RC)</td><td>3kg (R/C)</td></tr>
+        <tr><td>1º lugar</td><td>Mini Might Hockey</td><td>HockeyBot</td></tr>
+        <tr><td>2º lugar</td><td>Biribinha Antômica</td><td>Antweight - 454g / 1lb</td></tr>
+        <tr><td>2º lugar</td><td>Jackie Chan</td><td>LEGO - 1kg (Auto)</td></tr>
+        <tr><td>2º lugar</td><td>Stuart Micro</td><td>Classic</td></tr>
+        <tr><td>3º lugar</td><td>Cheiro de Lixo</td><td>Mini - 500g (Auto)</td></tr>
+        <tr><td>3º lugar</td><td>Dragonite</td><td>3kg (Auto)</td></tr>
+        <tr><td>3º lugar</td><td>Gyarados (RC)</td><td>3kg (R/C)</td></tr>
+        <tr><td>3º lugar</td><td>Remus</td><td>Mini - 500g (R/C)</td></tr>
+      </tbody>
+    </table>
+    <p><a class="button" href="https://events.robocore.net/teams/267/results">Ver todas as classificações na RoboCore</a></p>
+  </section>
+  <figure class="team-photo">
+    <img src="assets/kimauanisso-equipe.webp" width="1440" height="960" alt="Equipe Kimauánisso reunida com troféus e as bandeiras da Mauá e da equipe">
+    <figcaption>A Kimauánisso reunida com seus troféus.</figcaption>
+  </figure>
   <section class="section" aria-labelledby="robotica">
     <h2 id="robotica">O que entra em um projeto de robótica</h2>
     <p>Do primeiro protótipo aos testes, cada parte do robô depende das outras.</p>
