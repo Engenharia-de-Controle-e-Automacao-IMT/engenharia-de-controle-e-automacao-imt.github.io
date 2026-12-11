@@ -64,6 +64,14 @@ footer{border-block:0;margin-top:1rem}
 @media(max-width:1050px){.map-grid{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:1.2rem}.map-term li{font-size:.82rem}}
 @media(max-width:650px){.map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:330px){.map-grid{grid-template-columns:minmax(0,1fr)}}
+
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,2.8vw,2.3rem)}
+.hero-copy{position:relative;z-index:1}
+.hero-blueprint{display:block;width:100%;max-width:29rem;justify-self:center;color:#9bdfff;filter:drop-shadow(0 0 10px #54bfff36)}
+@media(max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-blueprint{position:absolute;inset-inline-end:0;top:50%;width:min(82%,23rem);max-width:none;transform:translateY(-50%);opacity:.24;pointer-events:none;filter:none}
+}
 </style>
 </head>
 <body>
@@ -80,10 +88,28 @@ footer{border-block:0;margin-top:1rem}
 </header>
 <main class="wrap">
   <section class="hero" aria-labelledby="titulo">
-    <p class="eyebrow">Graduação no Instituto Mauá de Tecnologia</p>
-    <h1 id="titulo">Conheça o curso</h1>
-    <p class="course-name">Engenharia de Controle e Automação</p>
-    <p>Projete sistemas que medem o que acontece, decidem como agir e ajustam seu próprio funcionamento. A formação reúne mecânica, eletrônica e programação para resolver problemas em robótica, automação e processos industriais.</p>
+    <div class="hero-copy">
+      <p class="eyebrow">Graduação no Instituto Mauá de Tecnologia</p>
+      <h1 id="titulo">Conheça o curso</h1>
+      <p class="course-name">Engenharia de Controle e Automação</p>
+      <p>Projete sistemas que medem o que acontece, decidem como agir e ajustam seu próprio funcionamento. A formação reúne mecânica, eletrônica e programação para resolver problemas em robótica, automação e processos industriais.</p>
+    </div>
+    <svg class="hero-blueprint" viewBox="0 0 440 380" role="img" aria-labelledby="maua-blueprint-title" focusable="false">
+      <title id="maua-blueprint-title">Símbolo do Instituto Mauá de Tecnologia em desenho técnico</title>
+      <g fill="none" stroke="currentColor" stroke-width="1" opacity=".43">
+        <path stroke-dasharray="5 6" d="M220 26v322M48 181h344M85 65h270M85 297h270M104 46v270M336 46v270"/>
+        <path d="M66 59V45h14m280 0h14v14m0 244v14h-14m-280 0H66v-14"/>
+        <path d="M104 306v31m232-31v31m-232-8h232m-225-5-7 5 7 5m218-10 7 5-7 5M96 65H78m18 232H78m9-232v232m-5-225 5-7 5 7m-10 218 5 7 5-7"/>
+        <circle cx="220" cy="181" r="132" stroke-dasharray="2 7"/>
+      </g>
+      <svg x="104" y="65" width="232" height="232" viewBox="0 15.438 45.92 45.562" overflow="visible">
+        <g fill="currentColor" fill-opacity=".13" fill-rule="evenodd" stroke="currentColor" stroke-width=".29" stroke-linejoin="round">
+          <path d="M22.96 22.434H7.05v31.57h31.82v-31.57H22.96Zm0 31.366c-8.656 0-15.705-7.008-15.705-15.587s7.05-15.576 15.706-15.576c8.644 0 15.706 6.997 15.706 15.576S31.605 53.8 22.96 53.8Z"/>
+          <path d="M22.96 15.438H0V61h45.92V15.438H22.96Zm0 45.255C10.484 60.693.297 50.596.297 38.213c0-12.37 10.187-22.485 22.663-22.485 12.475 0 22.65 10.115 22.65 22.486 0 12.382-10.175 22.48-22.65 22.48Z"/>
+        </g>
+      </svg>
+      <path d="M214 181h12m-6-6v12" fill="none" stroke="currentColor" opacity=".55"/>
+    </svg>
   </section>
   <section class="section" aria-labelledby="duracao">
     <h2 id="duracao">Duração e carga horária</h2>
