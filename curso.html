@@ -43,6 +43,27 @@ summary{cursor:pointer;font-weight:700;padding-block:.65rem}
 footer{border-block:0;margin-top:1rem}
 @media(max-width:450px){.brand span{font-size:.9rem}.hero{padding:1.1rem}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:.65rem}}
 .course-name{font-size:clamp(1.2rem,3vw,1.75rem);font-weight:700;color:var(--ink);line-height:1.25;margin:.7rem 0 1rem}
+.area-basicas{--area-color:#c4b5fd}
+.area-computacao{--area-color:#ffc180}
+.area-esg{--area-color:#b4df86}
+.area-mecanica{--area-color:#a5c9ff}
+.area-eletrica{--area-color:#85e2e3}
+.area-controle{--area-color:#f8e279}
+.area-automacao{--area-color:#ffa4a3}
+.area-individual{--area-color:#d5dbe3}
+.curriculum-map{margin-bottom:2rem}
+.map-legend,.map-term ul{list-style:none;padding:0;margin:0}
+.map-legend{display:flex;flex-wrap:wrap;gap:.45rem .85rem;margin-block:.85rem 1rem}
+.map-legend li{display:flex;align-items:center;gap:.4rem;font-size:.82rem}
+.map-legend li::before{content:"";background:var(--area-color);inline-size:.75rem;block-size:.75rem;border-radius:50%;flex:none}
+.map-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.55rem}
+.map-term h3{font-size:.9rem;margin-bottom:.55rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+.map-term ul{display:grid;gap:.35rem}
+.map-term li{display:flex;align-items:center;min-height:3rem;padding:.4rem;border-radius:.4rem;background:var(--area-color);color:#101e32;font-size:.72rem;font-weight:650;line-height:1.32;overflow-wrap:anywhere}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1050px){.map-grid{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:1.2rem}.map-term li{font-size:.82rem}}
+@media(max-width:650px){.map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:330px){.map-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -75,7 +96,145 @@ footer{border-block:0;margin-top:1rem}
     <p>As aulas são distribuídas de segunda a sexta-feira. O período pode ser de manhã ou à tarde, conforme a série, e pode haver atividades aos sábados. Consulte as condições de horário para a sua turma na página oficial ao final.</p>
   </section>
   <section class="section" id="disciplinas">
-    <h2>Disciplinas por semestre</h2>
+    <div class="curriculum-map" aria-labelledby="mapa-curricular">
+      <h2 id="mapa-curricular">Mapa curricular</h2>
+      <p>Veja como as disciplinas da matriz de ingresso no verão se distribuem pelos dez semestres e pelas áreas de formação.</p>
+      <ul class="map-legend" aria-label="Legenda das áreas">
+        <li class="area-basicas">Ciências Básicas</li>
+        <li class="area-computacao">Computação e IA</li>
+        <li class="area-esg">ESG</li>
+        <li class="area-mecanica">Mecânica e Manufatura</li>
+        <li class="area-eletrica">Elétrica e Eletrônica</li>
+        <li class="area-controle">Sistemas de Controle</li>
+        <li class="area-automacao">Automação</li>
+        <li class="area-individual">Formação Individualizada</li>
+      </ul>
+      <div class="map-grid">
+      <div class="map-term">
+        <h3>1º semestre</h3>
+        <ul>
+          <li class="area-basicas">Cálculo Diferencial Aplicado<span class="sr-only">, área de Ciências Básicas</span></li>
+          <li class="area-basicas">Física Experimental e Instrumentação<span class="sr-only">, área de Ciências Básicas</span></li>
+          <li class="area-computacao">Lógica e Pensamento Computacional<span class="sr-only">, área de Computação e IA</span></li>
+          <li class="area-esg">Design para Engenharia<span class="sr-only">, área de ESG</span></li>
+          <li class="area-esg">Negócios Digitais e Globalização<span class="sr-only">, área de ESG</span></li>
+          <li class="area-esg">Sociedade e Tecnologia<span class="sr-only">, área de ESG</span></li>
+          <li class="area-esg">Engenharia, Sustentabilidade e Impacto Social<span class="sr-only">, área de ESG</span></li>
+          <li class="area-individual">Conexão e Desenvolvimento Profissional<span class="sr-only">, área de Formação Individualizada</span></li>
+        </ul>
+      </div>
+      <div class="map-term">
+        <h3>2º semestre</h3>
+        <ul>
+          <li class="area-basicas">Cálculo Integral Aplicado<span class="sr-only">, área de Ciências Básicas</span></li>
+          <li class="area-basicas">Física Aplicada à Engenharia<span class="sr-only">, área de Ciências Básicas</span></li>
+          <li class="area-basicas">Vetores e Geometria Analítica Computacional<span class="sr-only">, área de Ciências Básicas</span></li>
+          <li class="area-basicas">Química Geral e Experimental<span class="sr-only">, área de Ciências Básicas</span></li>
+          <li class="area-basicas">Fundamentos de Estatística<span class="sr-only">, área de Ciências Básicas</span></li>
+          <li class="area-automacao">Engenharia e Automatização do Cotidiano<span class="sr-only">, área de Automação</span></li>
+          <li class="area-individual">Laboratório de Extensão e Inovação<span class="sr-only">, área de Formação Individualizada</span></li>
+        </ul>
+      </div>
+      <div class="map-term">
+        <h3>3º semestre</h3>
+        <ul>
+          <li class="area-basicas">Cálculo de Várias Variáveis<span class="sr-only">, área de Ciências Básicas</span></li>
+          <li class="area-computacao">Ciência de Dados<span class="sr-only">, área de Computação e IA</span></li>
+          <li class="area-automacao">Engenharia, Indústria e Inovação<span class="sr-only">, área de Automação</span></li>
+          <li class="area-basicas">Álgebra Linear Computacional<span class="sr-only">, área de Ciências Básicas</span></li>
+          <li class="area-eletrica">Eletricidade e Magnetismo<span class="sr-only">, área de Elétrica e Eletrônica</span></li>
+          <li class="area-mecanica">Expressão Gráfica para Engenharia<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-basicas">Métodos Analíticos para Engenharia<span class="sr-only">, área de Ciências Básicas</span></li>
+          <li class="area-individual">Projetos e Atividades Especiais<span class="sr-only">, área de Formação Individualizada</span></li>
+        </ul>
+      </div>
+      <div class="map-term">
+        <h3>4º semestre</h3>
+        <ul>
+          <li class="area-basicas">Modelagem com Equações Diferenciais<span class="sr-only">, área de Ciências Básicas</span></li>
+          <li class="area-computacao">Inteligência Artificial e o Mundo Contemporâneo<span class="sr-only">, área de Computação e IA</span></li>
+          <li class="area-esg">Engenharia e Sistemas Vivos<span class="sr-only">, área de ESG</span></li>
+          <li class="area-eletrica">Circuitos Elétricos em Corrente Contínua<span class="sr-only">, área de Elétrica e Eletrônica</span></li>
+          <li class="area-mecanica">Mecânica do Equilíbrio e Movimento<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-mecanica">Resistência dos Materiais<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-computacao">Introdução à Programação Estruturada<span class="sr-only">, área de Computação e IA</span></li>
+          <li class="area-individual">Projetos e Atividades Especiais<span class="sr-only">, área de Formação Individualizada</span></li>
+        </ul>
+      </div>
+      <div class="map-term">
+        <h3>5º semestre</h3>
+        <ul>
+          <li class="area-controle">Modelagem de Sistemas Dinâmicos<span class="sr-only">, área de Sistemas de Controle</span></li>
+          <li class="area-controle">Processamento e representação de sinais<span class="sr-only">, área de Sistemas de Controle</span></li>
+          <li class="area-eletrica">Eletrônica Digital<span class="sr-only">, área de Elétrica e Eletrônica</span></li>
+          <li class="area-computacao">Programação Estruturada Aplicada<span class="sr-only">, área de Computação e IA</span></li>
+          <li class="area-mecanica">Elementos de Máquinas<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-mecanica">Engenharia dos Fluidos e Calor<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-individual">Projetos e Atividades Especiais<span class="sr-only">, área de Formação Individualizada</span></li>
+        </ul>
+      </div>
+      <div class="map-term">
+        <h3>6º semestre</h3>
+        <ul>
+          <li class="area-controle">Análise de Sistemas Dinâmicos<span class="sr-only">, área de Sistemas de Controle</span></li>
+          <li class="area-eletrica">Dispositivos e Circuitos Eletrônicos<span class="sr-only">, área de Elétrica e Eletrônica</span></li>
+          <li class="area-mecanica">Projeto de Máquinas<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-mecanica">Termodinâmica<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-mecanica">Materiais de Engenharia Mecatrônica<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-automacao">Projeto de Sistemas Eletromecânicos<span class="sr-only">, área de Automação</span></li>
+          <li class="area-individual">Projetos e Atividades Especiais<span class="sr-only">, área de Formação Individualizada</span></li>
+        </ul>
+      </div>
+      <div class="map-term">
+        <h3>7º semestre</h3>
+        <ul>
+          <li class="area-controle">Sistemas de Controle em Tempo Contínuo<span class="sr-only">, área de Sistemas de Controle</span></li>
+          <li class="area-eletrica">Microcontroladores e Sistemas Embarcados<span class="sr-only">, área de Elétrica e Eletrônica</span></li>
+          <li class="area-automacao">Instrumentação para Sistemas Inteligentes<span class="sr-only">, área de Automação</span></li>
+          <li class="area-mecanica">Sistemas Fluidomecânicos<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-mecanica">Processos de Fabricação e Manufatura - Tecnologias Convencionais<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-esg">Administração e Controle da Produção<span class="sr-only">, área de ESG</span></li>
+          <li class="area-automacao">Projeto de Soluções Mecatrônicas<span class="sr-only">, área de Automação</span></li>
+        </ul>
+      </div>
+      <div class="map-term">
+        <h3>8º semestre</h3>
+        <ul>
+          <li class="area-controle">Sistemas de Controle em Tempo Discreto<span class="sr-only">, área de Sistemas de Controle</span></li>
+          <li class="area-automacao">Automação e Sistemas Industriais<span class="sr-only">, área de Automação</span></li>
+          <li class="area-mecanica">Cinemática e Dinâmica de Mecanismos<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-computacao">Programação Orientada a Objeto<span class="sr-only">, área de Computação e IA</span></li>
+          <li class="area-mecanica">Processos de Fabricação e Manufatura - Manufatura Avançada e Digital<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-esg">Empreendedorismo e Inovação Tecnológica<span class="sr-only">, área de ESG</span></li>
+          <li class="area-automacao">Projeto de Sistemas Automatizados<span class="sr-only">, área de Automação</span></li>
+        </ul>
+      </div>
+      <div class="map-term">
+        <h3>9º semestre</h3>
+        <ul>
+          <li class="area-controle">Controle Moderno<span class="sr-only">, área de Sistemas de Controle</span></li>
+          <li class="area-automacao">Automação e Processos Industriais<span class="sr-only">, área de Automação</span></li>
+          <li class="area-automacao">Robótica Industrial<span class="sr-only">, área de Automação</span></li>
+          <li class="area-mecanica">Fundamentos de Engenharia Assistida por Computador<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-individual">Trabalho de Conclusão de Curso I<span class="sr-only">, área de Formação Individualizada</span></li>
+          <li class="area-individual">Disciplinas Eletivas<span class="sr-only">, área de Formação Individualizada</span></li>
+        </ul>
+      </div>
+      <div class="map-term">
+        <h3>10º semestre</h3>
+        <ul>
+          <li class="area-eletrica">Acionamentos Elétricos Industriais<span class="sr-only">, área de Elétrica e Eletrônica</span></li>
+          <li class="area-automacao">Robôs móveis<span class="sr-only">, área de Automação</span></li>
+          <li class="area-mecanica">Análise Computacional de Sistemas Mecânicos<span class="sr-only">, área de Mecânica e Manufatura</span></li>
+          <li class="area-individual">Trabalho de Conclusão de Curso II<span class="sr-only">, área de Formação Individualizada</span></li>
+          <li class="area-automacao">Tecnologia e Inovação<span class="sr-only">, área de Automação</span></li>
+          <li class="area-esg">Economia e Gestão Financeira<span class="sr-only">, área de ESG</span></li>
+          <li class="area-individual">Disciplinas Eletivas<span class="sr-only">, área de Formação Individualizada</span></li>
+        </ul>
+      </div>
+      </div>
+    </div>
+    <h2>Disciplinas e cargas horárias</h2>
     <p>A matriz divulgada pela Mauá para ingresso no verão começa com fundamentos de engenharia e avança para controle, sistemas embarcados, automação e robótica. Abra um semestre para ver as disciplinas e suas cargas horárias.</p>
     
       <details open>
