@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Conheça a Kimauánisso Robotics Team no portal de Engenharia de Controle e Automação da Mauá.">
+<title>Kimauánisso Robotics Team | Mauá</title>
+<style>
+:root{color-scheme:dark;--bg:#081629;--panel:#112642;--line:#355675;--ink:#f4f8ff;--soft:#c7d7eb;--accent:#a8e4ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#15375e 0,transparent 36rem),var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+.wrap{width:min(1080px,calc(100% - 2rem));margin-inline:auto}
+a{color:var(--accent);text-underline-offset:.22em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header,footer{border-block-end:1px solid var(--line)}
+header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-block:.9rem}
+.brand{display:flex;align-items:center;gap:.85rem;color:var(--ink);font-weight:750;text-decoration:none;line-height:1.25;min-width:0}
+.brand img{width:clamp(78px,12vw,106px);height:auto;display:block}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}
+.button{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .8rem;border:1px solid #527396;border-radius:.45rem;background:#132d4a;color:var(--ink);font-weight:650;font-size:.9rem;text-decoration:none}
+.button:hover{background:#234a70;border-color:var(--accent)}
+.button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.button.primary:hover{background:#d4f3ff}
+.hero{padding:clamp(1.35rem,5vw,4rem);margin-block:1rem 0;border-radius:1rem;background:linear-gradient(90deg,#0b1d34 12%,#0b1d34bf 68%,#0b1d3433),repeating-linear-gradient(0deg,transparent 0 31px,#85bffa2b 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,#85bffa2b 31px 32px),#1c497c}
+.eyebrow{color:var(--accent);font-weight:700;font-size:.88rem}
+h1,h2,h3{margin:0;line-height:1.14}
+h1{font-size:clamp(2rem,6vw,4.5rem);letter-spacing:-.045em;max-width:16ch;overflow-wrap:anywhere}
+h2{font-size:clamp(1.6rem,4vw,2.4rem)}
+h3{font-size:1.15rem}
+p{color:var(--soft);max-width:69ch}
+.section{padding-block:2rem;border-bottom:1px solid var(--line)}
+.areas article p{margin-bottom:0}
+footer{border-block:0;margin-top:1rem}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,2.8vw,2.3rem)}
+.hero h1{max-width:none}
+.team-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem}
+.team-layout article{border:1px solid var(--line);border-radius:.65rem;background:var(--panel);padding:1.1rem}
+.team-layout p{margin:.6rem 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="https://www.maua.br/build/assets/logo-branco-l3tkrYYi.svg" width="132" height="61" alt="Instituto Mauá de Tecnologia"><span>Engenharia de Controle e Automação</span></a>
+    <nav aria-label="Navegação">
+      <a class="button" href="./">Início do portal</a>
+      <a class="button" href="./#extensao">Extensão</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="titulo">
+    <p class="eyebrow">Robótica no Instituto Mauá de Tecnologia</p>
+    <h1 id="titulo">Kimauánisso Robotics Team</h1>
+    <p>Equipe de robótica da Mauá. Construir um robô é uma oportunidade de reunir mecânica, eletrônica e programação em um mesmo projeto.</p>
+    <a class="button primary" href="#participacao">Como participar</a>
+  </section>
+  <section class="section" aria-labelledby="robotica">
+    <h2 id="robotica">O que entra em um projeto de robótica</h2>
+    <p>Do primeiro protótipo aos testes, cada parte do robô depende das outras.</p>
+    <div class="team-layout">
+      <article><h3>Mecânica</h3><p>Projetar a estrutura e escolher mecanismos para transmitir força e movimento.</p></article>
+      <article><h3>Eletrônica</h3><p>Integrar sensores, alimentação e acionamento dos motores.</p></article>
+      <article><h3>Programação e controle</h3><p>Interpretar os sinais dos sensores e programar a resposta do robô.</p></article>
+    </div>
+  </section>
+  <section class="section" id="participacao">
+    <h2>Como participar</h2>
+    <p>Quando houver um formulário de ingresso da equipe confirmado, ele será publicado aqui. Enquanto isso, consulte a página de Extensão da Mauá para conhecer os canais institucionais.</p>
+    <a class="button" href="https://www.maua.br/graduacao/extensao">Consultar a Extensão da Mauá</a>
+  </section>
+</main>
+<footer><div class="wrap"><span>Instituto Mauá de Tecnologia</span><a href="./">Voltar ao portal</a></div></footer>
+</body>
+</html>
